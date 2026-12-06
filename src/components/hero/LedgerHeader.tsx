@@ -4,6 +4,8 @@
  * TRI-000 ledger header — types itself in after mount.
  * Server renders the full line (SSR text, no hydration mismatch);
  * the typewriter only replays when motion is allowed.
+ * The accessible name lives in an sr-only span; the typed
+ * animation is aria-hidden (aria-label isn't allowed on plain <p>).
  */
 
 import { useEffect, useRef, useState } from "react";
@@ -34,7 +36,8 @@ export default function LedgerHeader() {
   }, [reduced]);
 
   return (
-    <p className="meta" aria-label={LINE}>
+    <p className="meta">
+      <span className="sr-only">{LINE}</span>
       <span aria-hidden="true">{LINE.slice(0, shown)}</span>
       <span aria-hidden="true" className="inline-block w-[0.55em] translate-y-[0.5px]">
         {shown < LINE.length && (

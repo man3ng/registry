@@ -120,16 +120,6 @@ export default function PillDock() {
     );
   }, [reduced]);
 
-  // Hero CTA requests the sheet (the dock owns its state, trap, and focus).
-  useEffect(() => {
-    const onOpen = () => openSheet();
-    window.addEventListener("registry:open-contact", onOpen);
-    return () => {
-      window.removeEventListener("registry:open-contact", onOpen);
-      window.clearTimeout(closeTimer.current);
-    };
-  }, [openSheet]);
-
   // Focus trap + Esc + focus management while the sheet is open.
   useEffect(() => {
     if (!open) return;
@@ -194,7 +184,7 @@ export default function PillDock() {
             closeSheet();
             triggerRef.current?.focus();
           }}
-          className="fixed inset-0 z-40 cursor-default bg-ink/10"
+          className="fixed inset-0 z-40 cursor-default bg-paper/70 backdrop-blur-[2px]"
           style={{ pointerEvents: open ? "auto" : "none" }}
           initial={false}
           animate={{ opacity: open ? 1 : 0 }}
@@ -210,9 +200,9 @@ export default function PillDock() {
           aria-modal="true"
           aria-label="Contact"
           aria-hidden={!open}
-          className="sheet fixed z-50 rounded-lg p-5
+          className="sheet fixed z-50 rounded-lg p-5 shadow-[0_10px_36px_rgba(29,26,22,0.10)]
             left-3 right-3 bottom-[calc(env(safe-area-inset-bottom)+76px)]
-            sm:left-1/2 sm:right-auto sm:bottom-20 sm:w-[340px] sm:-translate-x-1/2"
+            sm:left-1/2 sm:right-auto sm:bottom-24 sm:w-[340px] sm:-translate-x-1/2"
           style={{ pointerEvents: open ? "auto" : "none" }}
           initial={reduced ? false : { opacity: 0, y: 14, scale: 0.98 }}
           animate={
@@ -223,7 +213,7 @@ export default function PillDock() {
             if (!open) setMounted(false);
           }}
         >
-          <p className="meta mb-3">Contact — The Registrar</p>
+          <p className="meta mb-3 px-3">Contact — The Registrar</p>
           <div className="flex flex-col gap-2">
             <a
               href={`mailto:${contact.email}`}
@@ -234,15 +224,15 @@ export default function PillDock() {
             <div className="flex gap-2">
               <button
                 onClick={copyEmail}
-                className="ledger-row flex-1 rounded border border-line px-3 py-2.5 font-meta text-[11px] uppercase tracking-[0.12em] text-soft"
+                className="ledger-row flex-1 rounded-full border border-ink/40 px-3 py-2.5 font-meta text-[11px] uppercase tracking-[0.12em] text-ink/80 hover:border-ink"
               >
-                {copied ? "Copied" : "Copy email"}
+                {copied ? "Copied" : "Copy"}
               </button>
               <a
                 href={contact.github}
                 target="_blank"
                 rel="noreferrer"
-                className="ledger-row flex-1 rounded border border-line px-3 py-2.5 font-meta text-[11px] uppercase tracking-[0.12em] text-soft"
+                className="ledger-row flex-1 rounded-full border border-ink/40 px-3 py-2.5 font-meta text-[11px] uppercase tracking-[0.12em] text-ink/80 hover:border-ink"
               >
                 GitHub
               </a>
@@ -250,14 +240,22 @@ export default function PillDock() {
                 href={contact.linkedin}
                 target="_blank"
                 rel="noreferrer"
-                className="ledger-row flex-1 rounded border border-line px-3 py-2.5 font-meta text-[11px] uppercase tracking-[0.12em] text-soft"
+                className="ledger-row flex-1 rounded-full border border-ink/40 px-3 py-2.5 font-meta text-[11px] uppercase tracking-[0.12em] text-ink/80 hover:border-ink"
               >
                 LinkedIn
               </a>
             </div>
+            <a
+              href="/resume.pdf"
+              target="_blank"
+              rel="noreferrer"
+              className="ledger-row block rounded-full border border-line px-3 py-2.5 text-center font-meta text-[11px] uppercase tracking-[0.12em] text-soft"
+            >
+              Resume (PDF)
+            </a>
           </div>
-          <p className="meta mt-4 text-[10px]">
-            Response time: usually within a day
+          <p className="meta mt-4 px-3 text-[10px]">
+            ESC OR CLICK OUTSIDE TO CLOSE
           </p>
         </motion.div>
       )}
@@ -265,13 +263,13 @@ export default function PillDock() {
       {/* The dock — bottom-center pill (desktop) / full-width bar (mobile) */}
       <nav
         aria-label="Primary"
-        className="dock fixed z-50 bottom-0 inset-x-0 rounded-none
-          sm:bottom-4 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 sm:rounded-full"
+        className="dock dock-enter fixed z-50 bottom-[calc(env(safe-area-inset-bottom)+10px)] left-2 right-2 rounded-full
+          sm:bottom-4 sm:inset-x-auto sm:left-1/2 sm:right-auto sm:-translate-x-1/2"
       >
         <ul
           className="flex items-stretch justify-around
-            px-[env(safe-area-inset-left)] pb-[env(safe-area-inset-bottom)]
-            sm:pb-0 sm:gap-1 sm:px-1.5 sm:py-1.5"
+            px-1 py-1
+            sm:gap-1 sm:px-1.5 sm:py-1.5"
         >
           {NAV.map((item) => {
             const active = isActive(item.href);
@@ -286,7 +284,7 @@ export default function PillDock() {
                     {item.icon}
                   </span>
                   <span
-                    className="font-meta text-[9px] uppercase tracking-[0.1em]
+                    className="font-meta text-[9px] uppercase tracking-[0.06em]
                       sm:absolute sm:bottom-full sm:mb-2 sm:whitespace-nowrap sm:text-[10px]
                       sm:rounded sm:bg-raised sm:border sm:border-line sm:px-2 sm:py-1
                       sm:opacity-0 sm:transition-opacity sm:duration-150
@@ -297,7 +295,7 @@ export default function PillDock() {
                   {active && (
                     <span
                       aria-hidden="true"
-                      className="absolute top-0 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-stamp"
+                      className="absolute top-0 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-stamp"
                     />
                   )}
                 </Link>
@@ -315,11 +313,11 @@ export default function PillDock() {
               <span className="[&>svg]:size-5" aria-hidden="true">
                 <StampIcon />
               </span>
-              <span className="font-meta text-[9px] uppercase tracking-[0.1em] sm:hidden">
+              <span className="font-meta text-[9px] uppercase tracking-[0.06em] sm:hidden">
                 Contact
               </span>
               <span
-                className="hidden font-meta text-[10px] uppercase tracking-[0.1em] sm:absolute sm:bottom-full sm:mb-2 sm:whitespace-nowrap
+                className="hidden font-meta text-[10px] uppercase tracking-[0.1em] sm:block sm:absolute sm:bottom-full sm:mb-2 sm:whitespace-nowrap
                   sm:rounded sm:bg-raised sm:border sm:border-line sm:px-2 sm:py-1
                   sm:opacity-0 sm:transition-opacity sm:duration-150
                   sm:group-hover:opacity-100 sm:group-focus-visible:opacity-100"

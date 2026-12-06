@@ -1,17 +1,34 @@
 import Link from "next/link";
-import { archiveEntries, proofMetrics, workbooks } from "@/lib/records";
+import { archiveEntries, workbooks } from "@/lib/records";
+import { getNotes } from "@/lib/notes";
 import LedgerHeader from "@/components/hero/LedgerHeader";
 import ValidatedStamp from "@/components/hero/ValidatedStamp";
-import ContactButton from "@/components/hero/ContactButton";
+import ProofStrip from "@/components/hero/ProofStrip";
+
+const STATEMENT = "Tri Nguyen builds systems that stop bad data at the source.";
 
 export default function Home() {
   return (
     <main id="main" className="flex-1">
       {/* HERO — the ledger processes a new entry: TRI-000, the visitor */}
-      <section className="mx-auto w-full max-w-[900px] px-6 pb-24 pt-[16vh] sm:pt-[20vh]">
+      <section className="mx-auto w-full max-w-[900px] px-6 pb-14 sm:pb-20 pt-[11vh] sm:pt-[13vh]">
         <LedgerHeader />
-        <h1 className="display-wonk mt-7 font-display text-[clamp(40px,7vw,72px)] font-medium leading-[1.04] tracking-[-0.02em]">
-          Tri Nguyen builds systems that stop bad data at the source.
+        <h1
+          aria-label={STATEMENT}
+          className="display-wonk mt-7 font-display text-[clamp(40px,7vw,72px)] font-medium leading-[1.08] tracking-[-0.02em]"
+        >
+          {STATEMENT.split(" ").map((w, i) => (
+            <span key={i}>
+              <span aria-hidden="true" className="word-mask">
+                <span
+                  className="word-rise"
+                  style={{ animationDelay: `${(0.18 + i * 0.05).toFixed(2)}s` }}
+                >
+                  {w}
+                </span>
+              </span>{" "}
+            </span>
+          ))}
         </h1>
         <div className="mt-6">
           <ValidatedStamp />
@@ -27,36 +44,23 @@ export default function Home() {
           >
             View the records
           </a>
-          <ContactButton />
+          <a
+            href="/resume.pdf"
+            target="_blank"
+            rel="noreferrer"
+            className="rounded-full border border-stamp px-5 py-2.5 font-meta text-[11px] uppercase tracking-[0.12em] text-stamp transition-colors hover:bg-stamp hover:text-raised"
+          >
+            Resume (PDF)
+          </a>
         </div>
       </section>
 
       {/* PROOF STRIP — the numbers, on the record */}
-      <section aria-label="Proof" className="rule">
-        <div className="mx-auto grid w-full max-w-[900px] grid-cols-1 px-6 sm:grid-cols-3">
-          {proofMetrics.map((m, i) => (
-            <div
-              key={m.label}
-              className={[
-                "py-7",
-                i > 0 ? "sm:border-l sm:border-line sm:pl-7" : "sm:pr-7",
-                i > 0 ? "border-t border-line sm:border-t-0" : "",
-              ]
-                .filter(Boolean)
-                .join(" ")}
-            >
-              <p className="meta">{m.label}</p>
-              <p className="mt-2 font-display text-[clamp(26px,4vw,36px)] font-medium">
-                {m.value}
-              </p>
-            </div>
-          ))}
-        </div>
-      </section>
+      <ProofStrip />
 
       {/* SERVICE RECORDS — the workbooks */}
-      <section id="records" className="rule scroll-mt-6">
-        <div className="mx-auto w-full max-w-[900px] px-6 py-16">
+      <section id="records" className="scroll-mt-6 reveal">
+        <div className="rule mx-auto w-full max-w-[900px] px-6 py-16">
           <p className="meta">Service records — selected work</p>
           <ul className="mt-6">
             {workbooks.map((w) => (
@@ -72,7 +76,7 @@ export default function Home() {
                     {w.title}
                   </h2>
                   <p className="meta mt-2.5 text-stamp">{w.dek}</p>
-                  <p className="mt-3 max-w-[68ch] text-[14.5px] leading-[1.62] text-ink/75">
+                  <p className="mt-3 max-w-[75ch] text-[14.5px] leading-[1.62] text-ink/75">
                     {w.summary}
                   </p>
                 </Link>
@@ -83,8 +87,8 @@ export default function Home() {
       </section>
 
       {/* ARCHIVE + FIELD NOTES PREVIEW */}
-      <section className="rule">
-        <div className="mx-auto grid w-full max-w-[900px] gap-12 px-6 py-16 sm:grid-cols-2">
+      <section className="reveal">
+        <div className="rule mx-auto grid w-full max-w-[900px] gap-12 px-6 py-16 sm:grid-cols-2">
           <div>
             <p className="meta">The archive</p>
             <ul className="mt-4">
@@ -114,15 +118,14 @@ export default function Home() {
           <div>
             <p className="meta">Field notes</p>
             <ul className="mt-4">
-              {[
-                "Rebuilding a design system six times",
-                "Spec'ing this site",
-                "The replica-kit quality-control hobby",
-              ].map((t) => (
-                <li key={t} className="rule-dashed">
-                  <span className="ledger-row block px-3 py-3 font-display text-[17px]">
-                    {t}
-                  </span>
+              {getNotes().map((n) => (
+                <li key={n.slug} className="rule-dashed">
+                  <Link
+                    href={`/notes/${n.slug}`}
+                    className="ledger-row block px-3 py-3 font-display text-[17px]"
+                  >
+                    {n.title}
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -137,8 +140,8 @@ export default function Home() {
       </section>
 
       {/* FOOTER — above the dock */}
-      <footer className="rule">
-        <div className="mx-auto flex w-full max-w-[900px] flex-wrap items-center justify-between gap-3 px-6 py-8 pb-[calc(env(safe-area-inset-bottom)+96px)]">
+      <footer>
+        <div className="rule mx-auto flex w-full max-w-[900px] flex-wrap items-center justify-between gap-3 px-6 py-8 pb-[calc(env(safe-area-inset-bottom)+96px)]">
           <p className="meta">© 2026 Tri Nguyen — The Registry</p>
           <p className="meta">San Diego, CA</p>
         </div>

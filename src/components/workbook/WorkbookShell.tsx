@@ -1,0 +1,157 @@
+import type { ReactNode } from "react";
+
+/**
+ * Workbook system — JMM-style case studies, engineering form.
+ * Context → Build → Proof → Reflection, with a side rail of record metadata.
+ */
+
+export function EntryHeader({
+  id,
+  kind,
+  year,
+  status,
+  title,
+  dek,
+}: {
+  id: string;
+  kind: string;
+  year: string;
+  status: string;
+  title: string;
+  dek: string;
+}) {
+  return (
+    <header>
+      <p className="meta">
+        {id} · {kind} · {year} · STATUS: {status}
+      </p>
+      <h1 className="display-wonk mt-5 font-display text-[clamp(32px,5.4vw,56px)] font-medium leading-[1.05] tracking-[-0.01em]">
+        {title}
+      </h1>
+      <p className="meta mt-5 text-stamp">{dek}</p>
+    </header>
+  );
+}
+
+export function SectionHeading({
+  n,
+  title,
+  kicker,
+}: {
+  n: string;
+  title: string;
+  kicker?: string;
+}) {
+  return (
+    <div className="rule-dashed pt-5 mt-16">
+      <p className="meta">
+        §{n}
+        {kicker ? ` — ${kicker}` : ""}
+      </p>
+      <h2 className="mt-2 font-display text-[clamp(22px,3.4vw,30px)] font-medium">
+        {title}
+      </h2>
+    </div>
+  );
+}
+
+export function Prose({ children }: { children: ReactNode }) {
+  return (
+    <div className="mt-5 max-w-[68ch] space-y-4 text-[15px] leading-[1.7] text-ink/80">
+      {children}
+    </div>
+  );
+}
+
+export function Proof({
+  items,
+}: {
+  items: { label: string; value: string; note?: string }[];
+}) {
+  return (
+    <div className="mt-6 grid gap-3 sm:grid-cols-3">
+      {items.map((m) => (
+        <div
+          key={m.label}
+          className="rounded-sm border border-line bg-raised px-5 py-5"
+        >
+          <p className="meta">{m.label}</p>
+          <p className="mt-2 font-display text-[clamp(26px,3.4vw,34px)] font-medium leading-none">
+            {m.value}
+          </p>
+          {m.note && <p className="meta mt-2 text-[10px]">{m.note}</p>}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export function DiagramFrame({
+  fig,
+  caption,
+  children,
+}: {
+  fig: string;
+  caption: string;
+  children: ReactNode;
+}) {
+  return (
+    <figure className="mt-7 overflow-x-auto">
+      <div className="min-w-[560px] rounded-sm border border-line bg-raised p-5 sm:p-6">
+        <p className="meta text-[10px]">
+          FIG. {fig} — {caption}
+        </p>
+        <div className="mt-4">{children}</div>
+      </div>
+    </figure>
+  );
+}
+
+export function SideRail({
+  role,
+  when,
+  stack,
+  links,
+  note,
+}: {
+  role: string;
+  when: string;
+  stack: string;
+  links: { label: string; href: string }[];
+  note?: string;
+}) {
+  return (
+    <aside className="rule-dashed sm:border-t-0 sm:border-l sm:border-line sm:pl-8 sm:pt-2">
+      <div className="sm:sticky sm:top-8">
+        <p className="meta text-[10px]">Role</p>
+        <p className="mt-1.5 text-[14px] leading-[1.55] text-ink/85 [text-wrap:balance]">{role}</p>
+        <p className="meta mt-1 text-[10px]">{when}</p>
+
+        <p className="meta mt-7 text-[10px]">Stack</p>
+        <p className="mt-1.5 text-[14px] leading-[1.55] text-ink/85">{stack}</p>
+
+        <p className="meta mt-7 text-[10px]">On the record</p>
+        <ul className="mt-2 space-y-2">
+          {links.map((l) => (
+            <li key={l.href}>
+              <a
+                href={l.href}
+                target={l.href.startsWith("http") ? "_blank" : undefined}
+                rel="noreferrer"
+                className="font-meta text-[11px] uppercase tracking-[0.1em] text-stamp underline underline-offset-4"
+              >
+                {l.label} →
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        {note && (
+          <p className="mt-7 text-[12.5px] leading-[1.65] text-soft">
+            {note}
+          </p>
+        )}
+      </div>
+    </aside>
+  );
+}

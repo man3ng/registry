@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 const TIMELINE = [
   {
-    year: "2026 —",
+    year: "2026 –",
     role: "ServiceNow Developer, UCSD ITS",
     note: "Enterprise catalog forms with server-side validation and Oracle API checks — bad data never becomes an official record. Release coordination across DEV, QA, and Jira.",
   },
@@ -49,7 +49,7 @@ export default function AboutPage() {
           alt="Placeholder portrait: registry ID card for Tri Nguyen, photo pending"
           width={220}
           height={264}
-          className="w-[180px] shrink-0 rounded-sm border border-line"
+          className="w-[220px] shrink-0 rounded-sm border border-line"
         />
         <div>
           <h1 className="display-wonk font-display text-[clamp(30px,5vw,44px)] font-medium leading-tight">
@@ -84,6 +84,14 @@ export default function AboutPage() {
               className="font-meta text-[11px] uppercase tracking-[0.12em] text-soft underline underline-offset-4"
             >
               LinkedIn
+            </a>
+            <a
+              href="/resume.pdf"
+              target="_blank"
+              rel="noreferrer"
+              className="font-meta text-[11px] uppercase tracking-[0.12em] text-soft underline underline-offset-4"
+            >
+              Resume (PDF)
             </a>
           </div>
         </div>

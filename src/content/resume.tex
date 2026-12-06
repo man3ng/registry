@@ -1,0 +1,114 @@
+% Tri Nguyen -- clean base resume for The Registry (public/resume.pdf)
+% Source of truth: ~/Downloads/Tri_Nguyen_Resume/resume_base.md (approved v8 base)
+% Compile: xelatex -interaction=nonstopmode -halt-on-error -output-directory=public src/content/resume.tex
+% Single-column article layout; Lato files supplied by the TeX Live lato package.
+\documentclass[letterpaper,10pt]{article}
+
+% Lato Light body with subtle synthetic thickening; true Bold headings and Regular dates.
+\usepackage{fontspec}
+\setmainfont[
+  Ligatures=TeX,
+  UprightFeatures={FakeBold=0.5},
+  BoldFont=Lato-Bold.ttf,
+  ItalicFont=Lato-LightItalic.ttf,
+  BoldItalicFont=Lato-BoldItalic.ttf
+]{Lato-Light.ttf}
+\newfontfamily\latoRegular{Lato-Regular.ttf}[Ligatures=TeX]
+\usepackage[margin=0.55in]{geometry}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\urlstyle{same}
+\hypersetup{pdftitle={Tri Nguyen - Resume},pdfauthor={Tri Nguyen}}
+
+\titleformat{\section}{\large\bfseries}{}{0em}{\MakeUppercase}[{\titlerule[0.2pt]}]
+\titlespacing*{\section}{0pt}{6pt}{3pt}
+\setlist[itemize]{leftmargin=1.15em,label=\textbullet,itemsep=1pt,topsep=2pt,parsep=0pt,partopsep=0pt}
+
+% Role-first hierarchy: bold upright title, plain dates, employer below.
+\newcommand{\experience}[4]{%
+  {\fontsize{10.5}{12}\selectfont\bfseries #2}\hfill {\latoRegular #4}\\
+  #1\hfill #3\par
+}
+\newcommand{\project}[3]{%
+  \textbf{\href{#2}{#1}}\enspace | #3\par
+}
+\newcommand{\rolegap}{\vspace{4pt}}
+
+\begin{document}
+\raggedright
+
+\begin{center}
+  {\LARGE\bfseries Tri Nguyen}\\[3pt]
+  \href{mailto:tri.ucsd.work@gmail.com}{tri.ucsd.work@gmail.com}
+  \enspace | \enspace +1 (657) 527-8649
+  \enspace | \enspace \href{https://www.linkedin.com/in/mtri-nguyen}{LinkedIn}
+  \enspace | \enspace \href{https://github.com/man3ng}{github.com/man3ng}
+\end{center}
+\vspace{-7pt}
+
+\section{Education}
+\textbf{University of California, San Diego}\hfill Expected Jun 2027\\
+B.S. in Computer Science \enspace | \enspace Jacobs School Scholar (merit-based engineering scholarship)\\[2pt]
+\textbf{Cypress College}\enspace | \enspace Cybersecurity Certification\hfill May 2023
+
+\section{Experience}
+\experience{UC San Diego Information Technology Services}{ITS ServiceNow Developer}{La Jolla, CA}{Jul 2026 -- Present}
+\begin{itemize}
+  \item Develop ServiceNow catalog forms and workflow enhancements using JavaScript, client scripts, GlideRecord, and GlideAjax to translate stakeholder requirements into working applications.
+  \item Built a self-service delegation form with active and upcoming delegate visibility, selectable delegation options, and server-side checks enforcing a three-month limit and blocking self-delegation.
+  \item Implemented chart-string autofill and Oracle API validation in a financial catalog form's multi-row variable sets, blocking unvalidated submissions while preserving existing approval-flow inputs.
+  \item Move changes from DEV to QA through update sets, diagnose portal defects, and prepare acceptance tests and Jira release handoffs with stakeholders and testers.
+\end{itemize}
+
+\rolegap
+\experience{UCSD DataHub \& ML Research Cluster}{Student DevOps Engineer}{Hybrid}{Jun 2024 -- Jun 2025}
+\begin{itemize}
+  \item Cut deployment time by 50\% through CI/CD automation; tracked releases in Jira and wrote deployment documentation.
+  \item Built a Bamboo pipeline from GitHub to JFrog Artifactory for Docker vulnerability scanning, enabling fixes that reduced image vulnerabilities by 50--60\%.
+  \item Improved GPU/CPU resource-data availability by 20\% through an API migration for the research cluster.
+\end{itemize}
+
+\rolegap
+\experience{UC San Diego ITS Service / ResNet Desk}{Student Lead Technician}{La Jolla, CA}{Sep 2023 -- Jul 2026}
+\begin{itemize}
+  \item Resolved hardware, software, and connectivity issues for 1,500+ faculty, students, and parents across macOS, Linux, and Windows environments.
+  \item Reviewed 100+ troubleshooting and enterprise-application documents to strengthen diagnostics and guide users through self-service fixes.
+\end{itemize}
+
+\rolegap
+\experience{Cordial \& Triton Consulting Group}{Project Analyst}{La Jolla, CA}{Mar 2024 -- Jun 2024}
+\begin{itemize}
+  \item Increased Cordial's Pendo tagging coverage by 60\% on a five-person team with engineers and product managers.
+  \item Standardized event naming and tagging audits; used Pendo dashboards and Data Explorer to identify gaps in product-usage analytics.
+\end{itemize}
+
+\rolegap
+\experience{Ernst \& Young}{Data Analyst Intern}{Anaheim, CA}{May 2022 -- Jul 2022}
+\begin{itemize}
+  \item Analyzed public demographic data with MySQL and Google Sheets; built ArcGIS and Tableau visualizations to inform digital-access initiatives for low-income Orange County communities.
+\end{itemize}
+
+\section{Projects}
+\project{ShoeSherlock: Shoe Brand Recognition}{https://github.com/man3ng/ShoesSherlock-ML-Project}{Python, Keras, Flask, JavaScript}
+\begin{itemize}
+  \item Trained CNN and transfer-learning models on 5,000 Nike and Adidas shoe images, achieving 80\% classification accuracy; built a Flask web app with live camera-based detection.
+\end{itemize}
+\vspace{2pt}
+\project{Stock Prediction with Sentiment Analysis}{https://colab.research.google.com/drive/1kVR0wRQ88unexl8_cV3dX06LUBfykIXx?usp=sharing}{Python, BERT, LSTM}
+\begin{itemize}
+  \item Refined an LSTM stock-price prediction model by combining financial time-series data with BERT-derived sentiment.
+\end{itemize}
+
+\section{Technical Skills}
+\textbf{Languages:} Python, JavaScript, Java, C, SQL, Bash, HTML/CSS\\
+\textbf{Platforms \& DevOps:} ServiceNow, REST APIs, Git, Docker, Kubernetes, Bamboo, JFrog Artifactory, Jira, Airflow\\
+\textbf{Data \& ML:} MySQL, Keras, Flask, BERT, LSTM, Tableau, ArcGIS, Pendo
+
+\end{document}

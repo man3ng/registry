@@ -22,7 +22,7 @@ export const workbooks: RegistryEntry[] = [
     slug: "wardrobe-mixer",
     title: "The Wardrobe Mixer",
     kind: "SERVICE RECORD",
-    year: "2024–2026",
+    year: "2024 – 2026",
     status: "VALIDATED",
     dek: "ZERO-DEPENDENCY WARDROBE APP · PASSPHRASE-ENCRYPTED · SIX DESIGN ITERATIONS",
     summary:
@@ -35,7 +35,7 @@ export const workbooks: RegistryEntry[] = [
     slug: "datahub-devops",
     title: "DataHub Pipeline",
     kind: "SERVICE RECORD",
-    year: "2024–2025",
+    year: "2024 – 2025",
     status: "VALIDATED",
     dek: "BAMBOO TO JFROG CI/CD · IMAGE VULNS CUT 50–60% · DEPLOYS HALVED",
     summary:
@@ -47,7 +47,7 @@ export const workbooks: RegistryEntry[] = [
     slug: "servicenow-records",
     title: "ServiceNow Records",
     kind: "SERVICE RECORD",
-    year: "2026–",
+    year: "2026 –",
     status: "VALIDATED",
     dek: "ENTERPRISE FORMS · SERVER-SIDE VALIDATION · ORACLE API CHECKS AT THE SOURCE",
     summary:
@@ -105,7 +105,7 @@ export const archiveEntries: RegistryEntry[] = [
 
 export const proofMetrics = [
   { label: "IMAGE VULNS CUT", value: "50–60%" },
-  { label: "DEPLOY TIME", value: "÷2" },
+  { label: "FASTER DEPLOYS", value: "2×" },
   { label: "USERS SERVED", value: "1,500+" },
 ];
 
