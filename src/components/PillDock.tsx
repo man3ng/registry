@@ -224,7 +224,7 @@ export default function PillDock() {
             if (!open) setMounted(false);
           }}
         >
-          <p className="meta mb-3 pr-8">Contact — The Registrar</p>
+          <p className="meta mb-4 pr-8 pl-8 text-center">Contact — The Registrar</p>
           <button
             onClick={() => {
               closeSheet();
@@ -237,17 +237,17 @@ export default function PillDock() {
               <path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
             </svg>
           </button>
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col items-center gap-2.5">
             <a
               href={`mailto:${contact.email}`}
-              className="ledger-row rounded py-2.5 pr-10 font-display text-lg"
+              className="ledger-row w-full rounded py-2.5 text-center font-display text-lg"
             >
               {contact.email}
             </a>
-            <div className="flex gap-2">
+            <div className="flex justify-center gap-2">
               <button
                 onClick={copyEmail}
-                className="ledger-row flex-1 rounded-full bg-ink px-3 py-2.5 font-meta text-[11px] uppercase tracking-[0.12em] text-paper hover:bg-ink/85"
+                className="ledger-row flex h-11 items-center justify-center rounded-full bg-ink px-4 font-meta text-[11px] uppercase tracking-[0.12em] text-paper hover:bg-ink/85"
               >
                 {copied ? "Copied" : "Copy"}
               </button>
@@ -255,7 +255,7 @@ export default function PillDock() {
                 href={contact.github}
                 target="_blank"
                 rel="noreferrer"
-                className="ledger-row flex-1 rounded-full border border-ink/40 px-3 py-2.5 font-meta text-[11px] uppercase tracking-[0.12em] text-ink/80 hover:border-ink"
+                className="ledger-row flex h-11 items-center justify-center rounded-full border border-ink/40 px-4 font-meta text-[11px] uppercase tracking-[0.12em] text-ink/80 hover:border-ink"
               >
                 GitHub
               </a>
@@ -263,7 +263,7 @@ export default function PillDock() {
                 href={contact.linkedin}
                 target="_blank"
                 rel="noreferrer"
-                className="ledger-row flex-1 rounded-full border border-ink/40 px-3 py-2.5 font-meta text-[11px] uppercase tracking-[0.12em] text-ink/80 hover:border-ink"
+                className="ledger-row flex h-11 items-center justify-center rounded-full border border-ink/40 px-4 font-meta text-[11px] uppercase tracking-[0.12em] text-ink/80 hover:border-ink"
               >
                 LinkedIn
               </a>
@@ -272,7 +272,7 @@ export default function PillDock() {
               href="/resume.pdf"
               target="_blank"
               rel="noreferrer"
-              className="ledger-row block rounded-full border border-ink/40 px-3 py-2.5 text-center font-meta text-[11px] uppercase tracking-[0.12em] text-ink/80 hover:border-ink"
+              className="ledger-row flex h-11 items-center justify-center rounded-full border border-ink/40 px-4 font-meta text-[11px] uppercase tracking-[0.12em] text-ink/80 hover:border-ink"
             >
               Resume (PDF)
             </a>
