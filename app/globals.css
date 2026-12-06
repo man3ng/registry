@@ -1,26 +1,159 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Registry tokens — DESIGN_SPEC §3 */
+  --color-paper: #f4eee1;
+  --color-raised: #faf6ec;
+  --color-ink: #1d1a16;
+  --color-soft: #5c5342;
+  --color-line: #d8cfba;
+  --color-stamp: #b3202e;
+  --color-validate: #2f6b4f;
+
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-body: var(--font-inter), system-ui, sans-serif;
+  --font-meta: var(--font-plex), Menlo, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-stamp);
+  color: var(--color-raised);
+}
+
+/* Focus ring — spec §4: 2px stamp red, offset 2 */
+:where(a, button, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-stamp);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Skip link — first tab stop, above the dock */
+.skip-link {
+  position: fixed;
+  top: -64px;
+  left: 16px;
+  z-index: 100;
+  background: var(--color-raised);
+  color: var(--color-ink);
+  border: 1px solid var(--color-line);
+  padding: 10px 16px;
+  font-family: var(--font-meta);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: top 160ms ease;
+}
+.skip-link:focus {
+  top: 16px;
+}
+
+/* Meta line — entry numbers, dates, stamps (IBM Plex Mono caps) */
+.meta {
+  font-family: var(--font-meta);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-soft);
+}
+
+/* Stamp chip — the site's signature mark */
+.stamp-chip {
+  display: inline-block;
+  font-family: var(--font-meta);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-stamp);
+  border: 1.5px solid var(--color-stamp);
+  border-radius: 2px;
+  padding: 4px 10px;
+  transform: rotate(-2deg);
+}
+
+/* Fraunces display voice — wonky old-style at large sizes */
+.display-wonk {
+  font-variation-settings:
+    "opsz" 110,
+    "SOFT" 0,
+    "WONK" 1;
+}
+
+/* Hairlines */
+.rule {
+  border-top: 1px solid var(--color-line);
+}
+.rule-dashed {
+  border-top: 1px dashed var(--color-line);
+}
+
+/* Ledger rows */
+.ledger-row {
+  transition:
+    background 160ms ease,
+    padding 160ms ease;
+}
+.ledger-row:hover {
+  background: var(--color-raised);
+}
+
+/* The dock — static frosted glass (never animate backdrop-filter) */
+.dock {
+  background: rgba(250, 246, 236, 0.72);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+  border: 1px solid var(--color-line);
+}
+@supports not (backdrop-filter: blur(14px)) {
+  .dock {
+    background: var(--color-raised);
+  }
+}
+
+/* Contact sheet — same static glass recipe */
+.sheet {
+  background: rgba(250, 246, 236, 0.88);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+  border: 1px solid var(--color-line);
+}
+@supports not (backdrop-filter: blur(14px)) {
+  .sheet {
+    background: var(--color-raised);
+  }
+}
+
+/* Reduced motion: kill every animation globally (components also check) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

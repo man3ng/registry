@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="480" viewBox="0 0 400 480" role="img" aria-label="Registry ID card placeholder portrait for Tri Nguyen, photo pending">
+  <!-- card ground -->
+  <rect width="400" height="480" fill="#FAF6EC"/>
+  <rect x="8" y="8" width="384" height="464" fill="none" stroke="#D8CFBA" stroke-width="2"/>
+
+  <!-- header -->
+  <text x="32" y="52" font-family="Menlo, monospace" font-size="13" letter-spacing="3" fill="#5C5342">THE REGISTRAR</text>
+  <g fill="#1D1A16">
+    <rect x="292" y="34" width="3" height="20"/><rect x="299" y="34" width="2" height="20"/>
+    <rect x="304" y="34" width="4" height="20"/><rect x="312" y="34" width="2" height="20"/>
+    <rect x="317" y="34" width="3" height="20"/><rect x="324" y="34" width="6" height="20"/>
+    <rect x="333" y="34" width="2" height="20"/><rect x="338" y="34" width="3" height="20"/>
+    <rect x="345" y="34" width="2" height="20"/><rect x="350" y="34" width="5" height="20"/>
+  </g>
+  <line x1="32" y1="70" x2="368" y2="70" stroke="#D8CFBA" stroke-width="1" stroke-dasharray="4 4"/>
+
+  <!-- portrait silhouette -->
+  <g stroke="#D8CFBA" stroke-width="3" fill="none">
+    <circle cx="200" cy="200" r="64"/>
+    <path d="M92 372c14-58 54-86 108-86s94 28 108 86"/>
+  </g>
+  <g fill="#D8CFBA" opacity="0.5">
+    <circle cx="200" cy="200" r="64"/>
+  </g>
+  <!-- scanning line detail -->
+  <line x1="120" y1="290" x2="280" y2="290" stroke="#B3202E" stroke-width="2" stroke-dasharray="6 6" opacity="0.6"/>
+
+  <!-- name block -->
+  <text x="200" y="416" text-anchor="middle" font-family="Georgia, serif" font-size="30" fill="#1D1A16">Tri Nguyen</text>
+  <text x="200" y="440" text-anchor="middle" font-family="Menlo, monospace" font-size="11" letter-spacing="2.5" fill="#5C5342">MAN3NG · SAN DIEGO, CA</text>
+
+  <!-- pending stamp -->
+  <g transform="rotate(-8 200 130)">
+    <rect x="118" y="112" width="164" height="36" fill="none" stroke="#B3202E" stroke-width="2.5"/>
+    <text x="200" y="136" text-anchor="middle" font-family="Menlo, monospace" font-size="14" letter-spacing="3" fill="#B3202E">PHOTO PENDING</text>
+  </g>
+</svg>

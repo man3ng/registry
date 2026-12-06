@@ -1,0 +1,335 @@
+"use client";
+
+/**
+ * The Pill — DESIGN_SPEC §4 behavior contract.
+ * Static frosted glass; click navigates; Contact opens a spring sheet upward
+ * with Esc + focus trap + focus return; reduced-motion disables the spring.
+ * backdrop-filter is NEVER animated (static value, one raster).
+ *
+ * Presence note: exit-unmount is managed manually (mounted flag + guaranteed
+ * timer) — motion 15 / React 19.3 AnimatePresence exit-completion proved
+ * unreliable in Gate A testing; this removes the dependency on it.
+ */
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { motion, useReducedMotion } from "motion/react";
+import { contact } from "@/lib/records";
+
+type NavItem = { href: string; label: string; icon: React.ReactNode };
+
+function HomeIcon() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      <path d="M3 9.5 10 3.5l7 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M5 9v7.5h10V9" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+function RecordsIcon() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      <rect x="3.5" y="3.5" width="13" height="13" rx="1" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M6.5 7.5h7M6.5 10.5h7M6.5 13.5h4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+    </svg>
+  );
+}
+function ArchiveIcon() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      <rect x="3.5" y="4.5" width="13" height="4" rx="1" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M5 8.5v7h10v-7M8.5 11.5h3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+function NotesIcon() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      <path d="M4 3.5h9L16.5 7v9.5H4z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+      <path d="M13 3.5V7h3.5M6.5 10.5h7M6.5 13.5h5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+    </svg>
+  );
+}
+function AboutIcon() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      <circle cx="10" cy="6.5" r="2.75" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M4.5 16.5c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+    </svg>
+  );
+}
+function StampIcon() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      <path d="M4 10.5h12v6H4zM6 10.5c0-2.2.9-3.4 2-3.9C8.6 5 8.2 3.5 10 3.5s1.4 1.5 2 3.1c1.1.5 2 1.7 2 3.9" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+const NAV: NavItem[] = [
+  { href: "/", label: "Home", icon: <HomeIcon /> },
+  { href: "/#records", label: "Records", icon: <RecordsIcon /> },
+  { href: "/archive", label: "Archive", icon: <ArchiveIcon /> },
+  { href: "/notes", label: "Notes", icon: <NotesIcon /> },
+  { href: "/about", label: "About", icon: <AboutIcon /> },
+];
+
+const SPRING = { type: "spring" as const, stiffness: 420, damping: 30 };
+const EXIT_TWEEN = { duration: 0.22, ease: [0.22, 1, 0.36, 1] as const };
+
+export default function PillDock() {
+  const pathname = usePathname();
+  const reduced = useReducedMotion();
+  const [open, setOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  const [hash, setHash] = useState("");
+  const [copied, setCopied] = useState(false);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const sheetRef = useRef<HTMLDivElement>(null);
+  const closeTimer = useRef(0);
+
+  useEffect(() => {
+    const sync = () => setHash(window.location.hash);
+    sync();
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
+  }, []);
+
+  // Open implies mounted, adjusted during render (no effect cascade).
+  if (open && !mounted) setMounted(true);
+
+  // Close the sheet on route change — adjusted during render.
+  const [prevPathname, setPrevPathname] = useState(pathname);
+  if (prevPathname !== pathname) {
+    setPrevPathname(pathname);
+    setOpen(false);
+  }
+
+  const openSheet = useCallback(() => {
+    window.clearTimeout(closeTimer.current);
+    setOpen(true);
+  }, []);
+
+  const closeSheet = useCallback(() => {
+    setOpen(false);
+    window.clearTimeout(closeTimer.current);
+    closeTimer.current = window.setTimeout(
+      () => setMounted(false),
+      reduced ? 0 : 340
+    );
+  }, [reduced]);
+
+  // Hero CTA requests the sheet (the dock owns its state, trap, and focus).
+  useEffect(() => {
+    const onOpen = () => openSheet();
+    window.addEventListener("registry:open-contact", onOpen);
+    return () => {
+      window.removeEventListener("registry:open-contact", onOpen);
+      window.clearTimeout(closeTimer.current);
+    };
+  }, [openSheet]);
+
+  // Focus trap + Esc + focus management while the sheet is open.
+  useEffect(() => {
+    if (!open) return;
+    const focusables = () =>
+      Array.from(
+        sheetRef.current?.querySelectorAll<HTMLElement>(
+          "a[href], button:not([disabled])"
+        ) ?? []
+      );
+    focusables()[0]?.focus();
+
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closeSheet();
+        triggerRef.current?.focus();
+        return;
+      }
+      if (e.key === "Tab") {
+        const list = focusables();
+        if (list.length === 0) return;
+        const first = list[0];
+        const last = list[list.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open, closeSheet]);
+
+  const isActive = (href: string) => {
+    if (href === "/") return pathname === "/" && hash !== "#records";
+    if (href === "/#records") return hash === "#records";
+    return pathname === href;
+  };
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(contact.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1600);
+    } catch {
+      /* clipboard unavailable — the mailto link remains */
+    }
+  };
+
+  return (
+    <>
+      {/* Scrim — click closes; fades with the sheet */}
+      {mounted && (
+        <motion.button
+          aria-label="Close contact sheet"
+          aria-hidden={!open}
+          tabIndex={-1}
+          onClick={() => {
+            closeSheet();
+            triggerRef.current?.focus();
+          }}
+          className="fixed inset-0 z-40 cursor-default bg-ink/10"
+          style={{ pointerEvents: open ? "auto" : "none" }}
+          initial={false}
+          animate={{ opacity: open ? 1 : 0 }}
+          transition={reduced ? { duration: 0 } : { duration: 0.16 }}
+        />
+      )}
+
+      {/* Contact sheet — springs up, tweens out; unmount guaranteed by timer */}
+      {mounted && (
+        <motion.div
+          ref={sheetRef}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Contact"
+          aria-hidden={!open}
+          className="sheet fixed z-50 rounded-lg p-5
+            left-3 right-3 bottom-[calc(env(safe-area-inset-bottom)+76px)]
+            sm:left-1/2 sm:right-auto sm:bottom-20 sm:w-[340px] sm:-translate-x-1/2"
+          style={{ pointerEvents: open ? "auto" : "none" }}
+          initial={reduced ? false : { opacity: 0, y: 14, scale: 0.98 }}
+          animate={
+            open ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 14, scale: 0.98 }
+          }
+          transition={reduced ? { duration: 0 } : open ? SPRING : EXIT_TWEEN}
+          onAnimationComplete={() => {
+            if (!open) setMounted(false);
+          }}
+        >
+          <p className="meta mb-3">Contact — The Registrar</p>
+          <div className="flex flex-col gap-2">
+            <a
+              href={`mailto:${contact.email}`}
+              className="ledger-row rounded px-3 py-2.5 font-display text-lg"
+            >
+              {contact.email}
+            </a>
+            <div className="flex gap-2">
+              <button
+                onClick={copyEmail}
+                className="ledger-row flex-1 rounded border border-line px-3 py-2.5 font-meta text-[11px] uppercase tracking-[0.12em] text-soft"
+              >
+                {copied ? "Copied" : "Copy email"}
+              </button>
+              <a
+                href={contact.github}
+                target="_blank"
+                rel="noreferrer"
+                className="ledger-row flex-1 rounded border border-line px-3 py-2.5 font-meta text-[11px] uppercase tracking-[0.12em] text-soft"
+              >
+                GitHub
+              </a>
+              <a
+                href={contact.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                className="ledger-row flex-1 rounded border border-line px-3 py-2.5 font-meta text-[11px] uppercase tracking-[0.12em] text-soft"
+              >
+                LinkedIn
+              </a>
+            </div>
+          </div>
+          <p className="meta mt-4 text-[10px]">
+            Response time: usually within a day
+          </p>
+        </motion.div>
+      )}
+
+      {/* The dock — bottom-center pill (desktop) / full-width bar (mobile) */}
+      <nav
+        aria-label="Primary"
+        className="dock fixed z-50 bottom-0 inset-x-0 rounded-none
+          sm:bottom-4 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 sm:rounded-full"
+      >
+        <ul
+          className="flex items-stretch justify-around
+            px-[env(safe-area-inset-left)] pb-[env(safe-area-inset-bottom)]
+            sm:pb-0 sm:gap-1 sm:px-1.5 sm:py-1.5"
+        >
+          {NAV.map((item) => {
+            const active = isActive(item.href);
+            return (
+              <li key={item.href} className="flex-1 sm:flex-none">
+                <Link
+                  href={item.href}
+                  aria-current={active ? "page" : undefined}
+                  className="group relative flex w-full flex-col items-center justify-center gap-0.5 h-11 sm:h-11 sm:w-11 sm:flex-row rounded-full text-ink/80 hover:text-ink"
+                >
+                  <span className="[&>svg]:size-5" aria-hidden="true">
+                    {item.icon}
+                  </span>
+                  <span
+                    className="font-meta text-[9px] uppercase tracking-[0.1em]
+                      sm:absolute sm:bottom-full sm:mb-2 sm:whitespace-nowrap sm:text-[10px]
+                      sm:rounded sm:bg-raised sm:border sm:border-line sm:px-2 sm:py-1
+                      sm:opacity-0 sm:transition-opacity sm:duration-150
+                      sm:group-hover:opacity-100 sm:group-focus-visible:opacity-100"
+                  >
+                    {item.label}
+                  </span>
+                  {active && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute top-0 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-stamp"
+                    />
+                  )}
+                </Link>
+              </li>
+            );
+          })}
+          <li className="flex-1 sm:flex-none sm:ml-1 sm:pl-1.5 sm:border-l sm:border-line">
+            <button
+              ref={triggerRef}
+              onClick={() => (open ? closeSheet() : openSheet())}
+              aria-expanded={open}
+              aria-haspopup="dialog"
+              className="group relative flex w-full flex-col items-center justify-center gap-0.5 h-11 sm:h-11 sm:w-11 sm:flex-row rounded-full text-stamp hover:text-stamp/80"
+            >
+              <span className="[&>svg]:size-5" aria-hidden="true">
+                <StampIcon />
+              </span>
+              <span className="font-meta text-[9px] uppercase tracking-[0.1em] sm:hidden">
+                Contact
+              </span>
+              <span
+                className="hidden font-meta text-[10px] uppercase tracking-[0.1em] sm:absolute sm:bottom-full sm:mb-2 sm:whitespace-nowrap
+                  sm:rounded sm:bg-raised sm:border sm:border-line sm:px-2 sm:py-1
+                  sm:opacity-0 sm:transition-opacity sm:duration-150
+                  sm:group-hover:opacity-100 sm:group-focus-visible:opacity-100"
+              >
+                Contact
+              </span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </>
+  );
+}
