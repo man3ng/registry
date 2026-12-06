@@ -276,8 +276,7 @@ body {
 }
 @keyframes reveal-rise {
   from {
-    opacity: 0.001;
-    transform: translateY(16px);
+    transform: translateY(18px);
   }
 }
 
