@@ -13,7 +13,7 @@ import { animate, useInView, useReducedMotion } from "motion/react";
 
 const CELLS = [
   { label: "IMAGE VULNS CUT", value: "50–60%" },
-  { label: "FASTER DEPLOYS", value: "2×" },
+  { label: "DEPLOY TIME", value: "Halved" },
   { label: "USERS SERVED", value: "1,500+" },
 ] as const;
 
@@ -39,12 +39,15 @@ export default function ProofStrip() {
 
   return (
     <section aria-label="Proof" ref={ref}>
-      <div className="rule mx-auto grid w-full max-w-[900px] grid-cols-1 px-6 sm:grid-cols-3">
+      <div className="mx-auto w-full max-w-[900px] px-6">
+        <div className="rule" />
+      </div>
+      <div className="mx-auto grid w-full max-w-[900px] grid-cols-1 px-6 sm:grid-cols-3">
         {CELLS.map((m, i) => (
           <div
             key={m.label}
             className={[
-              "py-5 sm:py-7",
+              "py-4 sm:py-7",
               i > 0 ? "sm:border-l sm:border-line sm:pl-7" : "sm:pr-7",
               i > 0 ? "border-t border-line sm:border-t-0" : "",
             ]
@@ -52,7 +55,7 @@ export default function ProofStrip() {
               .join(" ")}
           >
             <p className="meta">{m.label}</p>
-            <p className="mt-2 font-display text-[clamp(26px,4vw,36px)] font-medium">
+            <p className="mt-2 font-display text-[clamp(24px,7vw,36px)] font-medium">
               {m.value === "1,500+" ? (
                 <span ref={numRef}>1,500+</span>
               ) : (

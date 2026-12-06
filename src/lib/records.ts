@@ -47,7 +47,7 @@ export const workbooks: RegistryEntry[] = [
     slug: "servicenow-records",
     title: "ServiceNow Records",
     kind: "SERVICE RECORD",
-    year: "2026 –",
+    year: "2026 – present",
     status: "VALIDATED",
     dek: "ENTERPRISE FORMS · SERVER-SIDE VALIDATION · ORACLE API CHECKS AT THE SOURCE",
     summary:
@@ -105,7 +105,7 @@ export const archiveEntries: RegistryEntry[] = [
 
 export const proofMetrics = [
   { label: "IMAGE VULNS CUT", value: "50–60%" },
-  { label: "FASTER DEPLOYS", value: "2×" },
+  { label: "DEPLOY TIME", value: "Halved" },
   { label: "USERS SERVED", value: "1,500+" },
 ];
 

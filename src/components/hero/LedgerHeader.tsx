@@ -36,7 +36,7 @@ export default function LedgerHeader() {
   }, [reduced]);
 
   return (
-    <p className="meta">
+    <p className="meta meta-hero">
       <span className="sr-only">{LINE}</span>
       <span aria-hidden="true">{LINE.slice(0, shown)}</span>
       <span aria-hidden="true" className="inline-block w-[0.55em] translate-y-[0.5px]">

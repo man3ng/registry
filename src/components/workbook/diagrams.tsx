@@ -295,7 +295,7 @@ export function TypeSpecimen() {
   return (
     <div className="grid gap-3 sm:grid-cols-2">
       <div className="flex flex-col rounded-sm border border-line bg-white p-5">
-        <p className="font-meta text-[9px] uppercase tracking-[0.14em] text-neutral-400">
+        <p className="font-meta text-[9px] uppercase tracking-[0.14em] text-neutral-500">
           v1–v5 — neutral defaults
         </p>
         <p className="mt-3 font-sans text-[19px] font-semibold text-neutral-800">

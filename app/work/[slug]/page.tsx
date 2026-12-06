@@ -82,8 +82,8 @@ export default async function WorkEntryPage({ params }: WorkEntryProps) {
         />
       </div>
 
-      <div className="mt-4 grid gap-2 sm:mt-8 sm:grid-cols-[1fr_240px] sm:gap-10">
-        <article>{CASES[slug]}</article>
+      <div className="mt-4 grid gap-2 sm:mt-8 sm:grid-cols-[1fr_260px] sm:gap-10">
+        <article className="min-w-0">{CASES[slug]}</article>
         {rail && (
           <SideRail
             role={rail.role}

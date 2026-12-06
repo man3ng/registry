@@ -11,7 +11,7 @@ export default function Home() {
   return (
     <main id="main" className="flex-1">
       {/* HERO — the ledger processes a new entry: TRI-000, the visitor */}
-      <section className="mx-auto w-full max-w-[900px] px-6 pb-14 sm:pb-20 pt-[11vh] sm:pt-[13vh]">
+      <section className="mx-auto w-full max-w-[900px] px-6 pb-10 sm:pb-14 pt-[11vh] sm:pt-[13vh]">
         <LedgerHeader />
         <h1
           aria-label={STATEMENT}
@@ -30,17 +30,17 @@ export default function Home() {
             </span>
           ))}
         </h1>
-        <div className="mt-6">
+        <div className="mt-8">
           <ValidatedStamp />
         </div>
         <p className="mt-8 max-w-[62ch] text-[15px] leading-[1.65] text-ink/80">
-          ServiceNow developer at UCSD ITS · previously DevOps on the DataHub
-          ML research cluster · San Diego
+          ServiceNow developer at UCSD ITS · previously DevOps on the DataHub
+          ML research cluster · San Diego
         </p>
         <div className="mt-8 flex flex-wrap items-center gap-3">
           <a
             href="#records"
-            className="rounded-full border border-ink px-5 py-2.5 font-meta text-[11px] uppercase tracking-[0.12em] transition-colors hover:bg-raised"
+            className="flex h-11 items-center justify-center rounded-full border border-ink px-5 font-meta text-[11px] uppercase tracking-[0.12em] transition-colors hover:bg-raised"
           >
             View the records
           </a>
@@ -48,7 +48,7 @@ export default function Home() {
             href="/resume.pdf"
             target="_blank"
             rel="noreferrer"
-            className="rounded-full border border-stamp px-5 py-2.5 font-meta text-[11px] uppercase tracking-[0.12em] text-stamp transition-colors hover:bg-stamp hover:text-raised"
+            className="flex h-11 items-center justify-center rounded-full bg-ink px-5 font-meta text-[11px] uppercase tracking-[0.12em] text-paper transition-colors hover:bg-ink/85"
           >
             Resume (PDF)
           </a>
@@ -60,8 +60,9 @@ export default function Home() {
 
       {/* SERVICE RECORDS — the workbooks */}
       <section id="records" className="scroll-mt-6 reveal">
-        <div className="rule mx-auto w-full max-w-[900px] px-6 py-16">
-          <p className="meta">Service records — selected work</p>
+        <div className="mx-auto w-full max-w-[900px] px-6 py-16">
+          <div className="rule" />
+          <p className="meta mt-6">Service records — selected work</p>
           <ul className="mt-6">
             {workbooks.map((w) => (
               <li key={w.id} className="rule-dashed">
@@ -88,7 +89,8 @@ export default function Home() {
 
       {/* ARCHIVE + FIELD NOTES PREVIEW */}
       <section className="reveal">
-        <div className="rule mx-auto grid w-full max-w-[900px] gap-12 px-6 py-16 sm:grid-cols-2">
+        <div className="mx-auto grid w-full max-w-[900px] gap-12 px-6 py-16 sm:grid-cols-2">
+          <div className="rule sm:col-span-2" />
           <div>
             <p className="meta">The archive</p>
             <ul className="mt-4">
@@ -141,9 +143,12 @@ export default function Home() {
 
       {/* FOOTER — above the dock */}
       <footer>
-        <div className="rule mx-auto flex w-full max-w-[900px] flex-wrap items-center justify-between gap-3 px-6 py-8 pb-[calc(env(safe-area-inset-bottom)+96px)]">
-          <p className="meta">© 2026 Tri Nguyen — The Registry</p>
-          <p className="meta">San Diego, CA</p>
+        <div className="mx-auto w-full max-w-[900px] px-6 py-8 pb-[calc(env(safe-area-inset-bottom)+96px)]">
+          <div className="rule" />
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+            <p className="meta">© 2026 Tri Nguyen — The Registry</p>
+            <p className="meta">San Diego, CA</p>
+          </div>
         </div>
       </footer>
     </main>

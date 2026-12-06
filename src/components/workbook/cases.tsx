@@ -184,7 +184,7 @@ export function SnowCase() {
       <DiagramFrame fig="01" caption="VALIDATION FLOW — CLIENT AUTOFILL, SERVER RULES, ORACLE CHECK">
         <SnowValidationFlow />
       </DiagramFrame>
-      <div className="mt-7 space-y-5">
+      <div className="mt-7 space-y-8">
         <p className="meta text-[10px] text-stamp">
           RECONSTRUCTED INTERFACES — NOT SCREENSHOTS
         </p>

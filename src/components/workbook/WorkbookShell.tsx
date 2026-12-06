@@ -22,9 +22,17 @@ export function EntryHeader({
 }) {
   return (
     <header>
-      <p className="meta">
-        {id} · {kind} · {year} · STATUS: {status}
-      </p>
+      <div className="meta flex flex-wrap items-baseline gap-x-3 gap-y-1.5">
+        <span>
+          {id} · {kind}
+        </span>
+        <span>· {year}</span>
+        {status === "VALIDATED" ? (
+          <span className="stamp-chip">Validated</span>
+        ) : (
+          <span>STATUS: {status}</span>
+        )}
+      </div>
       <h1 className="display-wonk mt-5 font-display text-[clamp(32px,5.4vw,56px)] font-medium leading-[1.05] tracking-[-0.01em]">
         {title}
       </h1>
@@ -43,7 +51,7 @@ export function SectionHeading({
   kicker?: string;
 }) {
   return (
-    <div className="rule-dashed pt-5 mt-16">
+    <div className="rule-dashed pt-5 mt-12 sm:mt-16">
       <p className="meta">
         §{n}
         {kicker ? ` — ${kicker}` : ""}
@@ -96,12 +104,20 @@ export function DiagramFrame({
   children: ReactNode;
 }) {
   return (
-    <figure className="mt-7 overflow-x-auto">
-      <div className="min-w-[560px] rounded-sm border border-line bg-raised p-5 sm:p-6">
-        <p className="meta text-[10px]">
-          FIG. {fig} — {caption}
-        </p>
-        <div className="mt-4">{children}</div>
+    <figure className="mt-7">
+      <div
+        className="overflow-x-auto rounded-sm border border-line bg-raised"
+        tabIndex={0}
+        role="region"
+        aria-label={`FIG. ${fig} diagram`}
+      >
+        <div className="min-w-[560px] p-5 sm:p-6">
+          <p className="meta text-[10px]">
+            FIG. {fig} — {caption}
+          </p>
+          <p className="meta text-[9px] text-stamp sm:hidden">← scroll →</p>
+          <div className="mt-4">{children}</div>
+        </div>
       </div>
     </figure>
   );
@@ -121,7 +137,7 @@ export function SideRail({
   note?: string;
 }) {
   return (
-    <aside className="rule-dashed sm:border-t-0 sm:border-l sm:border-line sm:pl-8 sm:pt-2">
+    <aside className="min-w-0 border-t border-dashed border-line sm:border-t-0 sm:border-l sm:border-line sm:pl-8 sm:pt-2">
       <div className="sm:sticky sm:top-8">
         <p className="meta text-[10px]">Role</p>
         <p className="mt-1.5 text-[14px] leading-[1.55] text-ink/85 [text-wrap:balance]">{role}</p>
@@ -147,7 +163,7 @@ export function SideRail({
         </ul>
 
         {note && (
-          <p className="mt-7 text-[12.5px] leading-[1.65] text-soft">
+          <p className="mt-7 text-[13px] leading-[1.6] text-ink/75">
             {note}
           </p>
         )}

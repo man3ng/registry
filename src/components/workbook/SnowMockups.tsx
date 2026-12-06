@@ -40,7 +40,7 @@ export function DelegationMock() {
 
       <div className="mt-5 space-y-2">
         <div className="flex items-center justify-between gap-3 rounded-sm border border-line bg-paper px-4 py-3">
-          <span className="font-meta text-[10.5px] uppercase tracking-[0.12em] text-ink/70">
+          <span className="font-meta text-[10.5px] uppercase tracking-[0.08em] text-ink/80">
             RULE 01 — WINDOW CAPPED AT 3 MONTHS, ENFORCED SERVER-SIDE
           </span>
           <span className="font-meta text-[10px] uppercase tracking-[0.12em] text-validate">
@@ -48,7 +48,7 @@ export function DelegationMock() {
           </span>
         </div>
         <div className="flex items-center justify-between gap-3 rounded-sm border border-line bg-paper px-4 py-3">
-          <span className="font-meta text-[10.5px] uppercase tracking-[0.12em] text-ink/70">
+          <span className="font-meta text-[10.5px] uppercase tracking-[0.08em] text-ink/80">
             RULE 02 — SELF-DELEGATION BLOCKED, ENFORCED SERVER-SIDE
           </span>
           <span className="font-meta text-[10px] uppercase tracking-[0.12em] text-validate">
@@ -56,7 +56,7 @@ export function DelegationMock() {
           </span>
         </div>
         <div className="flex items-center justify-between gap-3 rounded-sm border border-stamp/60 bg-paper px-4 py-3">
-          <span className="font-meta text-[10.5px] uppercase tracking-[0.12em] text-ink/70">
+          <span className="font-meta text-[10.5px] uppercase tracking-[0.08em] text-ink/80">
             SELF-DELEGATION · 6-MONTH WINDOW
           </span>
           <span className="stamp-chip whitespace-nowrap">BLOCKED AT SOURCE</span>

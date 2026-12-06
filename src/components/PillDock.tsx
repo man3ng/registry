@@ -200,7 +200,7 @@ export default function PillDock() {
           aria-modal="true"
           aria-label="Contact"
           aria-hidden={!open}
-          className="sheet fixed z-50 rounded-lg p-5 shadow-[0_10px_36px_rgba(29,26,22,0.10)]
+          className="sheet relative fixed z-50 rounded-lg p-5 shadow-[0_10px_36px_rgba(29,26,22,0.10)]
             left-3 right-3 bottom-[calc(env(safe-area-inset-bottom)+76px)]
             sm:left-1/2 sm:right-auto sm:bottom-24 sm:w-[340px] sm:-translate-x-1/2"
           style={{ pointerEvents: open ? "auto" : "none" }}
@@ -213,11 +213,23 @@ export default function PillDock() {
             if (!open) setMounted(false);
           }}
         >
-          <p className="meta mb-3 px-3">Contact — The Registrar</p>
+          <p className="meta mb-3 pr-8">Contact — The Registrar</p>
+          <button
+            onClick={() => {
+              closeSheet();
+              triggerRef.current?.focus();
+            }}
+            aria-label="Close contact sheet"
+            className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full border border-ink/40 text-ink/70 hover:border-ink hover:text-ink"
+          >
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+              <path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+            </svg>
+          </button>
           <div className="flex flex-col gap-2">
             <a
               href={`mailto:${contact.email}`}
-              className="ledger-row rounded px-3 py-2.5 font-display text-lg"
+              className="ledger-row rounded py-2.5 pr-10 font-display text-lg"
             >
               {contact.email}
             </a>
@@ -249,14 +261,11 @@ export default function PillDock() {
               href="/resume.pdf"
               target="_blank"
               rel="noreferrer"
-              className="ledger-row block rounded-full border border-line px-3 py-2.5 text-center font-meta text-[11px] uppercase tracking-[0.12em] text-soft"
+              className="ledger-row block rounded-full border border-ink/40 px-3 py-2.5 text-center font-meta text-[11px] uppercase tracking-[0.12em] text-ink/80 hover:border-ink"
             >
               Resume (PDF)
             </a>
           </div>
-          <p className="meta mt-4 px-3 text-[10px]">
-            ESC OR CLICK OUTSIDE TO CLOSE
-          </p>
         </motion.div>
       )}
 
@@ -277,6 +286,7 @@ export default function PillDock() {
               <li key={item.href} className="flex-1 sm:flex-none">
                 <Link
                   href={item.href}
+                  aria-label={item.label}
                   aria-current={active ? "page" : undefined}
                   className="group relative flex w-full flex-col items-center justify-center gap-0.5 h-11 sm:h-11 sm:w-11 sm:flex-row rounded-full text-ink/80 hover:text-ink"
                 >
@@ -284,8 +294,8 @@ export default function PillDock() {
                     {item.icon}
                   </span>
                   <span
-                    className="font-meta text-[9px] uppercase tracking-[0.06em]
-                      sm:absolute sm:bottom-full sm:mb-2 sm:whitespace-nowrap sm:text-[10px]
+                    className="hidden font-meta text-[10px] uppercase tracking-[0.1em]
+                      sm:block sm:absolute sm:bottom-full sm:mb-2 sm:whitespace-nowrap
                       sm:rounded sm:bg-raised sm:border sm:border-line sm:px-2 sm:py-1
                       sm:opacity-0 sm:transition-opacity sm:duration-150
                       sm:group-hover:opacity-100 sm:group-focus-visible:opacity-100"
@@ -295,17 +305,18 @@ export default function PillDock() {
                   {active && (
                     <span
                       aria-hidden="true"
-                      className="absolute top-0 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-stamp"
+                      className="absolute top-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-stamp"
                     />
                   )}
                 </Link>
               </li>
             );
           })}
-          <li className="flex-1 sm:flex-none sm:ml-1 sm:pl-1.5 sm:border-l sm:border-line">
+          <li className="flex-1 sm:flex-none sm:ml-1 sm:pl-1.5 border-l border-line">
             <button
               ref={triggerRef}
               onClick={() => (open ? closeSheet() : openSheet())}
+              aria-label="Contact"
               aria-expanded={open}
               aria-haspopup="dialog"
               className="group relative flex w-full flex-col items-center justify-center gap-0.5 h-11 sm:h-11 sm:w-11 sm:flex-row rounded-full text-stamp hover:text-stamp/80"
@@ -313,9 +324,12 @@ export default function PillDock() {
               <span className="[&>svg]:size-5" aria-hidden="true">
                 <StampIcon />
               </span>
-              <span className="font-meta text-[9px] uppercase tracking-[0.06em] sm:hidden">
-                Contact
-              </span>
+              {open && (
+                <span
+                  aria-hidden="true"
+                  className="absolute top-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-stamp"
+                />
+              )}
               <span
                 className="hidden font-meta text-[10px] uppercase tracking-[0.1em] sm:block sm:absolute sm:bottom-full sm:mb-2 sm:whitespace-nowrap
                   sm:rounded sm:bg-raised sm:border sm:border-line sm:px-2 sm:py-1

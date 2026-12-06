@@ -79,6 +79,19 @@ body {
   color: var(--color-soft);
 }
 
+/* Hero meta variant — the TRI-000 line is long; shrink on small screens
+   (defined after .meta so it wins the cascade over both) */
+.meta-hero {
+  font-size: 10px;
+  letter-spacing: 0.07em;
+}
+@media (min-width: 640px) {
+  .meta-hero {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+  }
+}
+
 /* Stamp chip — the site's signature mark */
 .stamp-chip {
   display: inline-block;
@@ -122,10 +135,15 @@ body {
 
 /* The dock — static frosted glass (never animate backdrop-filter) */
 .dock {
-  background: rgba(250, 246, 236, 0.72);
+  background: rgba(250, 246, 236, 0.88);
   -webkit-backdrop-filter: blur(14px) saturate(1.4);
   backdrop-filter: blur(14px) saturate(1.4);
   border: 1px solid var(--color-line);
+}
+@media (min-width: 640px) {
+  .dock {
+    background: rgba(250, 246, 236, 0.72);
+  }
 }
 @supports not (backdrop-filter: blur(14px)) {
   .dock {
