@@ -129,7 +129,7 @@ export default function PillDock() {
           "a[href], button:not([disabled])"
         ) ?? []
       );
-    focusables()[0]?.focus();
+    focusables()[0]?.focus({ preventScroll: true });
 
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -200,9 +200,9 @@ export default function PillDock() {
           aria-modal="true"
           aria-label="Contact"
           aria-hidden={!open}
-          className="sheet relative fixed z-50 rounded-lg p-5 shadow-[0_10px_36px_rgba(29,26,22,0.10)]
+          className="sheet fixed z-50 rounded-lg p-5 shadow-[0_10px_36px_rgba(29,26,22,0.10)]
             left-3 right-3 bottom-[calc(env(safe-area-inset-bottom)+76px)]
-            sm:left-1/2 sm:right-auto sm:bottom-24 sm:w-[340px] sm:-translate-x-1/2"
+            sm:left-1/2 sm:right-auto sm:bottom-28 sm:w-[340px] sm:-translate-x-1/2"
           style={{ pointerEvents: open ? "auto" : "none" }}
           initial={reduced ? false : { opacity: 0, y: 14, scale: 0.98 }}
           animate={
@@ -236,7 +236,7 @@ export default function PillDock() {
             <div className="flex gap-2">
               <button
                 onClick={copyEmail}
-                className="ledger-row flex-1 rounded-full border border-ink/40 px-3 py-2.5 font-meta text-[11px] uppercase tracking-[0.12em] text-ink/80 hover:border-ink"
+                className="ledger-row flex-1 rounded-full bg-ink px-3 py-2.5 font-meta text-[11px] uppercase tracking-[0.12em] text-paper hover:bg-ink/85"
               >
                 {copied ? "Copied" : "Copy"}
               </button>
@@ -290,7 +290,7 @@ export default function PillDock() {
                   aria-current={active ? "page" : undefined}
                   className="group relative flex w-full flex-col items-center justify-center gap-0.5 h-11 sm:h-11 sm:w-11 sm:flex-row rounded-full text-ink/80 hover:text-ink"
                 >
-                  <span className="[&>svg]:size-5" aria-hidden="true">
+                  <span className="dock-icon [&>svg]:size-5" aria-hidden="true">
                     {item.icon}
                   </span>
                   <span
@@ -302,10 +302,12 @@ export default function PillDock() {
                   >
                     {item.label}
                   </span>
-                  {active && (
-                    <span
+                  {active && !open && (
+                    <motion.span
+                      layoutId="dock-active-dot"
                       aria-hidden="true"
-                      className="absolute top-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-stamp"
+                      transition={{ type: "spring", stiffness: 420, damping: 30 }}
+                      className="absolute top-1 left-1/2 -ml-[3px] w-1.5 h-1.5 rounded-full bg-stamp"
                     />
                   )}
                 </Link>
@@ -321,7 +323,7 @@ export default function PillDock() {
               aria-haspopup="dialog"
               className="group relative flex w-full flex-col items-center justify-center gap-0.5 h-11 sm:h-11 sm:w-11 sm:flex-row rounded-full text-stamp hover:text-stamp/80"
             >
-              <span className="[&>svg]:size-5" aria-hidden="true">
+              <span className="dock-icon [&>svg]:size-5" aria-hidden="true">
                 <StampIcon />
               </span>
               {open && (

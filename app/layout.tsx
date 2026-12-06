@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Fraunces, Inter, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import PillDock from "@/components/PillDock";
+import RouteStamp from "@/components/RouteStamp";
 
 const fraunces = Fraunces({
   subsets: ["latin"],
@@ -45,7 +46,16 @@ export default function RootLayout({
         <a href="#main" className="skip-link">
           Skip to content
         </a>
+        <div aria-hidden="true" className="marginalia-left">
+          <p className="marginalia-text">
+            The Registry — service records of Tri Nguyen
+          </p>
+        </div>
+        <div aria-hidden="true" className="marginalia-right">
+          <p className="marginalia-text">Filed in San Diego — est. 2026</p>
+        </div>
         {children}
+        <RouteStamp />
         <PillDock />
       </body>
     </html>

@@ -71,7 +71,7 @@ export const archiveEntries: RegistryEntry[] = [
   {
     id: "TRI-005",
     slug: "balboa",
-    title: "balboa (CSE 167)",
+    title: "Balboa (CSE 167)",
     kind: "ARCHIVE",
     year: "2026",
     status: "TERM WORK",

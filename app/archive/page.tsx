@@ -35,7 +35,7 @@ export default function ArchivePage() {
           </thead>
           <tbody>
             {archiveEntries.map((a) => (
-              <tr key={a.id} className="ledger-row align-baseline">
+              <tr key={a.id} className="ledger-row align-baseline border-b border-line/60">
                 <td className="py-4 pr-4">
                   <span className="meta">{a.id}</span>
                 </td>
@@ -56,7 +56,9 @@ export default function ArchivePage() {
                   <span className="meta">{a.dek}</span>
                 </td>
                 <td className="py-4">
-                  <span className="meta">{a.status}</span>
+                  <span className={'font-meta text-[11px] font-medium uppercase tracking-[0.12em]' + (a.status === 'LIVE' ? ' text-validate' : ' text-soft')}>
+                    {a.status}
+                  </span>
                 </td>
               </tr>
             ))}

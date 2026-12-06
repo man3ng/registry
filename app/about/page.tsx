@@ -65,7 +65,7 @@ export default function AboutPage() {
           <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
             <a
               href={`mailto:${contact.email}`}
-              className="font-meta text-[11px] uppercase tracking-[0.12em] text-stamp underline underline-offset-4"
+              className="font-meta text-[11px] uppercase tracking-[0.12em] text-soft underline underline-offset-4"
             >
               {contact.email}
             </a>

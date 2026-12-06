@@ -15,7 +15,7 @@ export default function Home() {
         <LedgerHeader />
         <h1
           aria-label={STATEMENT}
-          className="display-wonk mt-7 font-display text-[clamp(40px,7vw,72px)] font-medium leading-[1.08] tracking-[-0.02em]"
+          className="display-wonk mt-7 font-display text-[clamp(40px,7vw,72px)] font-medium leading-[1.14] sm:leading-[1.06] tracking-[-0.02em]"
         >
           {STATEMENT.split(" ").map((w, i) => (
             <span key={i}>
@@ -37,10 +37,10 @@ export default function Home() {
           ServiceNow developer at UCSD ITS · previously DevOps on the DataHub
           ML research cluster · San Diego
         </p>
-        <div className="mt-8 flex flex-wrap items-center gap-3">
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
           <a
             href="#records"
-            className="flex h-11 items-center justify-center rounded-full border border-ink px-5 font-meta text-[11px] uppercase tracking-[0.12em] transition-colors hover:bg-raised"
+            className="flex h-11 flex-1 items-center justify-center rounded-full border border-ink px-5 font-meta text-[11px] uppercase tracking-[0.12em] transition-colors hover:bg-raised sm:flex-none"
           >
             View the records
           </a>
@@ -48,7 +48,7 @@ export default function Home() {
             href="/resume.pdf"
             target="_blank"
             rel="noreferrer"
-            className="flex h-11 items-center justify-center rounded-full bg-ink px-5 font-meta text-[11px] uppercase tracking-[0.12em] text-paper transition-colors hover:bg-ink/85"
+            className="flex h-11 flex-1 items-center justify-center rounded-full bg-ink px-5 font-meta text-[11px] uppercase tracking-[0.12em] text-paper transition-colors hover:bg-ink/85 sm:flex-none"
           >
             Resume (PDF)
           </a>
@@ -62,22 +62,29 @@ export default function Home() {
       <section id="records" className="scroll-mt-6 reveal">
         <div className="mx-auto w-full max-w-[900px] px-6 py-16">
           <div className="rule" />
-          <p className="meta mt-6">Service records — selected work</p>
+          <p className="meta mt-6 px-3 sm:px-5">Service records — selected work</p>
           <ul className="mt-6">
             {workbooks.map((w) => (
               <li key={w.id} className="rule-dashed">
-                <Link href={w.href} className="ledger-row block px-3 py-7 sm:px-5">
+                <Link href={w.href} className="ledger-row group relative block px-3 py-7 sm:px-5">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
                     <span className="meta">
                       {w.id} · {w.kind}
                     </span>
-                    <span className="meta">{w.year}</span>
+                    <span className="relative">
+                      <span className="meta transition-opacity duration-200 group-hover:opacity-0">
+                        {w.year}
+                      </span>
+                      <span className="pointer-events-none absolute right-0 top-0 whitespace-nowrap font-meta text-[11px] font-medium uppercase tracking-[0.12em] text-stamp opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+                        Open file →
+                      </span>
+                    </span>
                   </div>
                   <h2 className="mt-2.5 font-display text-[clamp(22px,3.4vw,28px)] font-medium">
                     {w.title}
                   </h2>
                   <p className="meta mt-2.5 text-stamp">{w.dek}</p>
-                  <p className="mt-3 max-w-[75ch] text-[14.5px] leading-[1.62] text-ink/75">
+                  <p className="mt-3 max-w-[75ch] text-[14.5px] leading-[1.62] text-ink/80">
                     {w.summary}
                   </p>
                 </Link>

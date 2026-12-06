@@ -47,15 +47,12 @@ export default function ProofStrip() {
           <div
             key={m.label}
             className={[
-              "py-4 sm:py-7",
-              i > 0 ? "sm:border-l sm:border-line sm:pl-7" : "sm:pr-7",
-              i > 0 ? "border-t border-line sm:border-t-0" : "",
-            ]
-              .filter(Boolean)
-              .join(" ")}
+              "py-3 sm:py-7",
+              i > 0 ? "border-t border-line sm:border-t-0 sm:border-l sm:pl-7" : "sm:pr-7",
+            ].join(" ")}
           >
             <p className="meta">{m.label}</p>
-            <p className="mt-2 font-display text-[clamp(24px,7vw,36px)] font-medium">
+            <p className="mt-2 font-display text-[clamp(24px,6.5vw,36px)] font-medium">
               {m.value === "1,500+" ? (
                 <span ref={numRef}>1,500+</span>
               ) : (
@@ -64,6 +61,9 @@ export default function ProofStrip() {
             </p>
           </div>
         ))}
+      </div>
+      <div className="mx-auto w-full max-w-[900px] px-6">
+        <div className="rule" />
       </div>
     </section>
   );
