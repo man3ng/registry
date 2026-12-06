@@ -28,6 +28,7 @@ export default function RouteStamp() {
   const reduced = useReducedMotion();
   const [prevPathname, setPrevPathname] = useState<string | null>(null);
   const [label, setLabel] = useState<string | null>(null);
+  const [stampedPath, setStampedPath] = useState<string | null>(null);
 
   // Route change -> derive the stamp label during render (no effect cascade).
   if (prevPathname !== pathname) {
@@ -38,6 +39,7 @@ export default function RouteStamp() {
         ? null
         : (LABELS.find(([re]) => re.test(pathname))?.[1] ?? "FILED")
     );
+    setStampedPath(isFirstRender || reduced ? null : pathname);
   }
 
   // Clear the stamp after the moment passes (async timer, effect-safe).
@@ -45,7 +47,7 @@ export default function RouteStamp() {
     if (!label) return;
     const t = setTimeout(() => setLabel(null), 640);
     return () => clearTimeout(t);
-  }, [label]);
+  }, [label, stampedPath]);
 
   if (!label) return null;
 

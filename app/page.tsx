@@ -9,7 +9,8 @@ const STATEMENT = "Tri Nguyen builds systems that stop bad data at the source.";
 
 export default function Home() {
   return (
-    <main id="main" className="flex-1">
+    <>
+      <main id="main" className="flex-1">
       {/* HERO — the ledger processes a new entry: TRI-000, the visitor */}
       <section className="mx-auto w-full max-w-[900px] px-6 pb-10 sm:pb-14 pt-[11vh] sm:pt-[13vh]">
         <LedgerHeader />
@@ -40,7 +41,7 @@ export default function Home() {
         <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
           <a
             href="#records"
-            className="flex h-11 flex-1 items-center justify-center rounded-full border border-ink px-5 font-meta text-[11px] uppercase tracking-[0.12em] transition-colors hover:bg-raised sm:flex-none"
+            className="flex h-11 w-full items-center justify-center rounded-full border border-ink px-5 font-meta text-[11px] uppercase tracking-[0.12em] transition-colors hover:bg-raised sm:w-auto"
           >
             View the records
           </a>
@@ -48,7 +49,7 @@ export default function Home() {
             href="/resume.pdf"
             target="_blank"
             rel="noreferrer"
-            className="flex h-11 flex-1 items-center justify-center rounded-full bg-ink px-5 font-meta text-[11px] uppercase tracking-[0.12em] text-paper transition-colors hover:bg-ink/85 sm:flex-none"
+            className="flex h-11 w-full items-center justify-center rounded-full bg-ink px-5 font-meta text-[11px] uppercase tracking-[0.12em] text-paper transition-colors hover:bg-ink/85 sm:w-auto"
           >
             Resume (PDF)
           </a>
@@ -149,6 +150,7 @@ export default function Home() {
       </section>
 
       {/* FOOTER — above the dock */}
+      </main>
       <footer>
         <div className="mx-auto w-full max-w-[900px] px-6 py-8 pb-[calc(env(safe-area-inset-bottom)+96px)]">
           <div className="rule" />
@@ -158,6 +160,6 @@ export default function Home() {
           </div>
         </div>
       </footer>
-    </main>
+    </>
   );
 }

@@ -183,7 +183,7 @@ export function PipelineDiagram() {
         letterSpacing="0.6"
         fill={VALID}
       >
-        RESULT: 50–60% FEWER VULNERABLE IMAGES · DEPLOY TIME ÷2
+        RESULT: 50–60% FEWER VULNERABLE IMAGES · DEPLOY TIME HALVED
       </text>
     </svg>
   );

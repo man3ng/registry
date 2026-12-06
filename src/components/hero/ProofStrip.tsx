@@ -12,9 +12,9 @@ import { useEffect, useRef } from "react";
 import { animate, useInView, useReducedMotion } from "motion/react";
 
 const CELLS = [
-  { label: "IMAGE VULNS CUT", value: "50–60%" },
-  { label: "DEPLOY TIME", value: "Halved" },
-  { label: "USERS SERVED", value: "1,500+" },
+  { label: "IMAGE VULNS CUT", value: "50–60%", count: null },
+  { label: "DEPLOY TIME", value: "Halved", count: null },
+  { label: "USERS SERVED", value: "1,500+", count: 1500 as number | null },
 ] as const;
 
 export default function ProofStrip() {
@@ -47,14 +47,19 @@ export default function ProofStrip() {
           <div
             key={m.label}
             className={[
-              "py-3 sm:py-7",
+              "py-2.5 sm:py-7",
               i > 0 ? "border-t border-line sm:border-t-0 sm:border-l sm:pl-7" : "sm:pr-7",
             ].join(" ")}
           >
             <p className="meta">{m.label}</p>
-            <p className="mt-2 font-display text-[clamp(24px,6.5vw,36px)] font-medium">
-              {m.value === "1,500+" ? (
-                <span ref={numRef}>1,500+</span>
+            <p className="mt-2 font-display text-[clamp(22px,6vw,36px)] font-medium">
+              {m.count ? (
+                <>
+                  <span className="sr-only">{m.value}</span>
+                  <span aria-hidden="true" ref={numRef}>
+                    {m.value}
+                  </span>
+                </>
               ) : (
                 m.value
               )}

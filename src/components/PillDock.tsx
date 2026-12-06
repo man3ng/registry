@@ -87,14 +87,14 @@ export default function PillDock() {
   const [copied, setCopied] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const sheetRef = useRef<HTMLDivElement>(null);
-  const closeTimer = useRef(0);
+  const copyTimer = useRef(0);
 
   useEffect(() => {
     const sync = () => setHash(window.location.hash);
-    sync();
+    sync(); // re-sync on every pathname change: pushState fires no hashchange
     window.addEventListener("hashchange", sync);
     return () => window.removeEventListener("hashchange", sync);
-  }, []);
+  }, [pathname]);
 
   // Open implies mounted, adjusted during render (no effect cascade).
   if (open && !mounted) setMounted(true);
@@ -107,18 +107,20 @@ export default function PillDock() {
   }
 
   const openSheet = useCallback(() => {
-    window.clearTimeout(closeTimer.current);
     setOpen(true);
   }, []);
 
   const closeSheet = useCallback(() => {
     setOpen(false);
-    window.clearTimeout(closeTimer.current);
-    closeTimer.current = window.setTimeout(
-      () => setMounted(false),
-      reduced ? 0 : 340
-    );
-  }, [reduced]);
+  }, []);
+
+  // Guaranteed unmount: runs for EVERY close path (toggle, Esc, X, scrim,
+  // route change, reduced motion) — no reliance on animation completion.
+  useEffect(() => {
+    if (open || !mounted) return;
+    const t = window.setTimeout(() => setMounted(false), reduced ? 0 : 340);
+    return () => window.clearTimeout(t);
+  }, [open, mounted, reduced]);
 
   // Focus trap + Esc + focus management while the sheet is open.
   useEffect(() => {
@@ -141,6 +143,12 @@ export default function PillDock() {
       if (e.key === "Tab") {
         const list = focusables();
         if (list.length === 0) return;
+        if (!sheetRef.current?.contains(document.activeElement)) {
+          e.preventDefault();
+          list[0].focus({ preventScroll: true });
+          return;
+        }
+        if (list.length === 0) return;
         const first = list[0];
         const last = list[list.length - 1];
         if (e.shiftKey && document.activeElement === first) {
@@ -153,12 +161,15 @@ export default function PillDock() {
       }
     };
     document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      window.clearTimeout(copyTimer.current);
+    };
   }, [open, closeSheet]);
 
   const isActive = (href: string) => {
     if (href === "/") return pathname === "/" && hash !== "#records";
-    if (href === "/#records") return hash === "#records";
+    if (href === "/#records") return pathname === "/" && hash === "#records";
     return pathname === href;
   };
 
@@ -166,7 +177,8 @@ export default function PillDock() {
     try {
       await navigator.clipboard.writeText(contact.email);
       setCopied(true);
-      setTimeout(() => setCopied(false), 1600);
+      window.clearTimeout(copyTimer.current);
+      copyTimer.current = window.setTimeout(() => setCopied(false), 1600);
     } catch {
       /* clipboard unavailable — the mailto link remains */
     }
@@ -176,15 +188,13 @@ export default function PillDock() {
     <>
       {/* Scrim — click closes; fades with the sheet */}
       {mounted && (
-        <motion.button
-          aria-label="Close contact sheet"
-          aria-hidden={!open}
-          tabIndex={-1}
+        <motion.div
+          aria-hidden="true"
           onClick={() => {
             closeSheet();
             triggerRef.current?.focus();
           }}
-          className="fixed inset-0 z-40 cursor-default bg-paper/70 backdrop-blur-[2px]"
+          className="fixed inset-0 z-40 cursor-default bg-paper/70"
           style={{ pointerEvents: open ? "auto" : "none" }}
           initial={false}
           animate={{ opacity: open ? 1 : 0 }}
@@ -200,6 +210,7 @@ export default function PillDock() {
           aria-modal="true"
           aria-label="Contact"
           aria-hidden={!open}
+          inert={!open}
           className="sheet fixed z-50 rounded-lg p-5 shadow-[0_10px_36px_rgba(29,26,22,0.10)]
             left-3 right-3 bottom-[calc(env(safe-area-inset-bottom)+76px)]
             sm:left-1/2 sm:right-auto sm:bottom-28 sm:w-[340px] sm:-translate-x-1/2"

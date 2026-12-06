@@ -8,7 +8,7 @@
  * animation is aria-hidden (aria-label isn't allowed on plain <p>).
  */
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { useReducedMotion } from "motion/react";
 
 const LINE = "ENTRY TRI-000 · VISITOR · STATUS: REVIEWING";
@@ -16,12 +16,9 @@ const LINE = "ENTRY TRI-000 · VISITOR · STATUS: REVIEWING";
 export default function LedgerHeader() {
   const reduced = useReducedMotion();
   const [shown, setShown] = useState(LINE.length);
-  const started = useRef(false);
 
   useEffect(() => {
-    if (reduced || started.current) return;
-    started.current = true;
-    setShown(0);
+    if (reduced) return;
     let timer = 0;
     let i = 0;
     const tick = () => {
@@ -31,8 +28,17 @@ export default function LedgerHeader() {
         timer = window.setTimeout(tick, 22 + Math.random() * 26);
       }
     };
-    timer = window.setTimeout(tick, 350);
-    return () => window.clearTimeout(timer);
+    // reset one frame after mount (callback, not effect body) so the SSR
+    // line paints first; the typewriter then replays over it.
+    const reset = requestAnimationFrame(() => {
+      setShown(0);
+      timer = window.setTimeout(tick, 350);
+    });
+    return () => {
+      cancelAnimationFrame(reset);
+      window.clearTimeout(timer);
+      setShown(LINE.length); // cleanup restores the full line (StrictMode-safe)
+    };
   }, [reduced]);
 
   return (

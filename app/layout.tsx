@@ -40,20 +40,15 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={`${fraunces.variable} ${inter.variable} ${plex.variable}`}
     >
       <body className="min-h-full flex flex-col">
         <a href="#main" className="skip-link">
           Skip to content
         </a>
-        <div aria-hidden="true" className="marginalia-left">
-          <p className="marginalia-text">
-            The Registry — service records of Tri Nguyen
-          </p>
-        </div>
-        <div aria-hidden="true" className="marginalia-right">
-          <p className="marginalia-text">Filed in San Diego — est. 2026</p>
-        </div>
+        <div aria-hidden="true" className="marginalia-left" />
+        <div aria-hidden="true" className="marginalia-right" />
         {children}
         <RouteStamp />
         <PillDock />

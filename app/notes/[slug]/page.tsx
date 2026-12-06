@@ -26,7 +26,6 @@ export default async function NotePage({ params }: NotePageProps) {
   const note = getNote(slug);
   if (!note) notFound();
 
-  const minutes = Math.max(1, Math.round(note.words / 220));
 
   return (
     <main
@@ -40,7 +39,7 @@ export default async function NotePage({ params }: NotePageProps) {
         ← All field notes
       </Link>
       <p className="meta mt-8">
-        {note.kind} · {note.words} words · {minutes} min read
+        {note.kind} · {note.words} words · {note.minutes} min read
       </p>
       <h1 className="display-wonk mt-4 font-display text-[clamp(30px,5vw,48px)] font-medium leading-tight">
         {note.title}

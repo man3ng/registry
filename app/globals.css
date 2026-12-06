@@ -130,11 +130,9 @@ body {
   border-top: 1px dashed var(--color-line);
 }
 
-/* Ledger rows */
+/* Ledger rows: quiet raised-paper hover (background only — no shifts) */
 .ledger-row {
-  transition:
-    background 160ms ease,
-    padding 160ms ease;
+  transition: background 160ms ease;
 }
 .ledger-row:hover {
   background: var(--color-raised);
@@ -250,20 +248,6 @@ body {
     transform: translateY(0);
   }
 }
-@media (max-width: 639.98px) {
-  .dock-enter {
-    animation-name: dock-rise-mobile;
-  }
-  @keyframes dock-rise-mobile {
-    from {
-      opacity: 0.001;
-      transform: translateY(18px);
-    }
-    to {
-      transform: none;
-    }
-  }
-}
 
 /* Scroll-driven reveals: progressive enhancement. Without scroll-timeline
    support the animation simply runs once on load; reduced-motion skips it. */
@@ -279,9 +263,6 @@ body {
     transform: translateY(18px);
   }
 }
-
-/* Ledger rows: quiet raised-paper hover (background only — no shifts,
-   the ledger column stays locked) */
 
 /* ===== RouteStamp — the navigation moment ===== */
 .route-stamp {
@@ -354,15 +335,32 @@ body {
   }
 }
 
-/* Paper grain — one static paint over everything (under the stamp) */
+/* Paper — layered age: fine grain (body::after) over low-frequency
+   mottling + a warm edge vignette (body::before). Both paint once. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 79;
+  pointer-events: none;
+  background-image:
+    radial-gradient(
+      ellipse 120% 90% at 50% 42%,
+      rgba(0, 0, 0, 0) 58%,
+      rgba(122, 96, 58, 0.055) 100%
+    ),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='960'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.011' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
+  background-size: 100% 100%, 960px 960px;
+  opacity: 0.16;
+}
 body::after {
   content: "";
   position: fixed;
   inset: 0;
   z-index: 80;
   pointer-events: none;
-  opacity: 0.032;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.034;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-size: 240px 240px;
 }
 
@@ -389,15 +387,21 @@ body::after {
   right: 28px;
   transform: translateY(-50%);
 }
-.marginalia-text {
-  writing-mode: vertical-rl;
-  font-family: var(--font-meta);
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.52em;
-  text-transform: uppercase;
-  color: rgba(29, 26, 22, 0.14);
-  white-space: nowrap;
+/* Marginalia render as SVG backgrounds, not text nodes: they are decorative
+   watermarks, and ghost text cannot pass contrast at watermark opacity. */
+.marginalia-left,
+.marginalia-right {
+  width: 16px;
+  height: 620px;
+  margin-top: -310px;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+.marginalia-left {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='620'%3E%3Ctext x='13' y='608' transform='rotate(-90 13 608)' font-family='Menlo, monospace' font-size='10' letter-spacing='5.2' fill='rgba(29,26,22,0.14)'%3ETHE REGISTRY %E2%80%94 SERVICE RECORDS OF TRI NGUYEN%3C/text%3E%3C/svg%3E");
+}
+.marginalia-right {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='620'%3E%3Ctext x='3' y='14' transform='rotate(90 3 14)' font-family='Menlo, monospace' font-size='10' letter-spacing='5.2' fill='rgba(29,26,22,0.14)'%3EFILED IN SAN DIEGO %E2%80%94 EST. 2026%3C/text%3E%3C/svg%3E");
 }
 
 /* Dock: tactile press on tap */
@@ -415,6 +419,7 @@ button:active .dock-icon {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;

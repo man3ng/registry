@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 const TIMELINE = [
   {
-    year: "2026 –",
+    year: "2026 – present",
     role: "ServiceNow Developer, UCSD ITS",
     note: "Enterprise catalog forms with server-side validation and Oracle API checks — bad data never becomes an official record. Release coordination across DEV, QA, and Jira.",
   },
@@ -98,15 +98,15 @@ export default function AboutPage() {
       </div>
 
       <section aria-label="Service history" className="mt-16">
-        <p className="meta">Service history</p>
+        <h2 className="meta px-3 sm:px-5 font-medium">Service history</h2>
         <ol className="mt-6">
           {TIMELINE.map((t) => (
             <li key={t.role} className="rule-dashed">
               <div className="ledger-row px-3 py-5 sm:px-5">
                 <p className="meta">{t.year}</p>
-                <h2 className="mt-1.5 font-display text-[19px] font-medium">
+                <h3 className="mt-1.5 font-display text-[19px] font-medium">
                   {t.role}
-                </h2>
+                </h3>
                 <p className="mt-2 max-w-[68ch] text-[14.5px] leading-[1.62] text-ink/75">
                   {t.note}
                 </p>

@@ -5,16 +5,15 @@ import { workbooks } from "@/lib/records";
 import { EntryHeader, SideRail } from "@/components/workbook/WorkbookShell";
 import { DatahubCase, SnowCase, WardrobeCase } from "@/components/workbook/cases";
 
-const CASES: Record<string, React.ReactNode> = {
+type Slug = (typeof workbooks)[number]["slug"];
+
+const CASES: Record<Slug, React.ReactNode> = {
   "wardrobe-mixer": <WardrobeCase />,
   "datahub-devops": <DatahubCase />,
   "servicenow-records": <SnowCase />,
 };
 
-const RAILS: Record<
-  string,
-  { role: string; when: string; stack: string; note?: string }
-> = {
+const RAILS: Record<Slug, { role: string; when: string; stack: string; note?: string }> = {
   "wardrobe-mixer": {
     role: "Design + engineering, solo",
     when: "2024 – 2026",
@@ -57,7 +56,7 @@ export default async function WorkEntryPage({ params }: WorkEntryProps) {
   const entry = workbooks.find((w) => w.slug === slug);
   if (!entry) notFound();
 
-  const rail = RAILS[slug];
+  const rail = RAILS[slug as Slug];
 
   return (
     <main

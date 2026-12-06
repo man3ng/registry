@@ -35,7 +35,7 @@ export default function NotesPage() {
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <span className="meta">{n.kind}</span>
                 <span className="meta">
-                  {n.words} words · {Math.max(1, Math.round(n.words / 220))} min
+                  {n.words} words · {n.minutes} min
                 </span>
               </div>
               <h2 className="mt-2 font-display text-[clamp(20px,3vw,26px)] font-medium">

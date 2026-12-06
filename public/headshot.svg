@@ -23,7 +23,7 @@
     <circle cx="200" cy="200" r="64"/>
   </g>
   <!-- scanning line detail -->
-  <line x1="120" y1="290" x2="280" y2="290" stroke="#B3202E" stroke-width="2" stroke-dasharray="6 6" opacity="0.6"/>
+  <line x1="120" y1="278" x2="280" y2="278" stroke="#B3202E" stroke-width="2" stroke-dasharray="6 6" opacity="0.6"/>
 
   <!-- name block -->
   <text x="200" y="416" text-anchor="middle" font-family="Georgia, serif" font-size="36" fill="#1D1A16">Tri Nguyen</text>
@@ -31,7 +31,7 @@
 
   <!-- pending stamp -->
   <g transform="rotate(-8 200 130)">
-    <rect x="106" y="108" width="188" height="42" fill="none" stroke="#B3202E" stroke-width="2.5"/>
+    <rect x="106" y="98" width="188" height="42" fill="none" stroke="#B3202E" stroke-width="2.5"/>
     <text x="200" y="134" text-anchor="middle" font-family="Menlo, monospace" font-size="17" letter-spacing="2.5" fill="#B3202E">PHOTO PENDING</text>
   </g>
 </svg>

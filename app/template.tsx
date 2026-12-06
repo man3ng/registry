@@ -7,5 +7,5 @@
 export default function Template({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
-  return <div className="route-enter">{children}</div>;
+  return <div className="route-enter flex flex-1 flex-col">{children}</div>;
 }
