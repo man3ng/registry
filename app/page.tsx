@@ -44,7 +44,7 @@ export default function Home() {
         </p>
         <p className="meta mt-2.5">San Diego</p>
         <p className="mt-4 max-w-[60ch] text-[17px] leading-[1.6] text-ink/85 [text-wrap:balance]">
-          ServiceNow developer at UCSD ITS · previously DevOps on the
+          ServiceNow developer at UCSD ITS · before that, DevOps on the
           DataHub ML cluster
         </p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">

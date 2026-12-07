@@ -5,7 +5,7 @@ import { headshot, resume } from "@/lib/assets";
 export const metadata: Metadata = {
   title: "About — Tri Nguyen, The Registrar",
   description:
-    "Tri Nguyen: ServiceNow developer at UCSD ITS, previously DevOps on the DataHub ML cluster. Service history and contact.",
+    "Tri Nguyen: ServiceNow developer at UCSD ITS; before that, DevOps on the DataHub ML cluster. Service history and contact.",
 };
 
 const TIMELINE = [
