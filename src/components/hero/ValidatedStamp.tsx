@@ -16,8 +16,8 @@ export default function ValidatedStamp() {
   useEffect(() => {
     if (reduced) return;
     controls.start({
-      scale: [1.16, 1],
-      rotate: [-8, -2],
+      scale: [1.22, 1],
+      rotate: [-11, -7],
       opacity: [0, 1],
       transition: { type: "spring", stiffness: 420, damping: 26, delay: 0.9 },
     });
@@ -27,7 +27,7 @@ export default function ValidatedStamp() {
     <motion.span
       animate={controls}
       initial={false}
-      className="stamp-chip"
+      className="stamp-chip stamp-hero"
     >
       Validated
     </motion.span>

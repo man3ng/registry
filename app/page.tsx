@@ -6,7 +6,7 @@ import LedgerHeader from "@/components/hero/LedgerHeader";
 import ValidatedStamp from "@/components/hero/ValidatedStamp";
 import ProofStrip from "@/components/hero/ProofStrip";
 
-const STATEMENT = "Bad data doesn't get past me.";
+const STATEMENT = "Bad data doesn’t get past me.";
 
 export default function Home() {
   return (
@@ -15,29 +15,37 @@ export default function Home() {
       {/* HERO — the ledger processes a new entry: TRI-000, the visitor */}
       <section className="mx-auto w-full max-w-[900px] px-6 pb-10 sm:pb-14 pt-[11vh] sm:pt-[13vh]">
         <LedgerHeader />
-        <h1
-          aria-label={STATEMENT}
-          className="display-wonk mt-7 font-display text-[clamp(40px,7vw,72px)] font-medium leading-[1.14] sm:leading-[1.06] tracking-[-0.02em]"
-        >
-          {STATEMENT.split(" ").map((w, i) => (
-            <span key={i}>
-              <span aria-hidden="true" className="word-mask">
-                <span
-                  className="word-rise"
-                  style={{ animationDelay: `${(0.18 + i * 0.05).toFixed(2)}s` }}
-                >
-                  {w}
-                </span>
-              </span>{" "}
-            </span>
-          ))}
-        </h1>
-        <div className="mt-8">
-          <ValidatedStamp />
+        <div className="relative">
+          <h1
+            aria-label={STATEMENT}
+            className="display-wonk mt-7 font-display text-[clamp(40px,7vw,72px)] font-medium leading-[1.14] sm:leading-[1.06] tracking-[-0.02em]"
+          >
+            {STATEMENT.split(" ").map((w, i) => (
+              <span key={i}>
+                <span aria-hidden="true" className="word-mask">
+                  <span
+                    className="word-rise"
+                    style={{ animationDelay: `${(0.18 + i * 0.05).toFixed(2)}s` }}
+                  >
+                    {w}
+                  </span>
+                </span>{" "}
+              </span>
+            ))}
+          </h1>
+          {/* the stamp lands ON the record — overlapping the hed's tail like a
+              real rubber stamp; in flow on mobile */}
+          <div className="mt-6 sm:absolute sm:right-[1%] sm:top-[68%] sm:mt-0">
+            <ValidatedStamp />
+          </div>
         </div>
-        <p className="mt-8 max-w-[62ch] text-[15px] leading-[1.65] text-ink/80">
-          ServiceNow developer at UCSD ITS · previously DevOps on the DataHub
-          ML research cluster · San Diego
+        <p className="mt-6 font-display text-[16px] italic text-ink">
+          By Tri Nguyen
+        </p>
+        <p className="meta mt-2.5">San Diego</p>
+        <p className="mt-4 max-w-[60ch] text-[17px] leading-[1.6] text-ink/85 [text-wrap:balance]">
+          ServiceNow developer at UCSD ITS · previously DevOps on the
+          DataHub ML cluster
         </p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
           <a

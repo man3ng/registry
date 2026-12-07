@@ -114,6 +114,19 @@ body {
   transform: rotate(-2deg);
 }
 
+/* Hero stamp — bigger, double-ruled, reads as a real rubber stamp */
+.stamp-hero {
+  font-size: 14px;
+  letter-spacing: 0.22em;
+  padding: 8px 16px;
+  border-width: 2px;
+  outline: 1px solid var(--color-stamp);
+  outline-offset: 3px;
+  color: var(--color-stamp);
+  background:
+    rgba(179, 32, 46, 0.04);
+}
+
 /* Fraunces display voice — wonky old-style at large sizes */
 .display-wonk {
   font-variation-settings:
@@ -403,7 +416,7 @@ body::after {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='620'%3E%3Ctext x='13' y='608' transform='rotate(-90 13 608)' font-family='Menlo, monospace' font-size='10' letter-spacing='5.2' fill='rgba(29,26,22,0.14)'%3ETHE REGISTRY %E2%80%94 SERVICE RECORDS OF TRI NGUYEN%3C/text%3E%3C/svg%3E");
 }
 .marginalia-right {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='620'%3E%3Ctext x='13' y='608' transform='rotate(-90 13 608)' font-family='Menlo, monospace' font-size='10' letter-spacing='5.2' fill='rgba(29,26,22,0.14)'%3EFILED IN SAN DIEGO %E2%80%94 EST. 2026%3C/text%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='620'%3E%3Ctext x='13' y='608' transform='rotate(-90 13 608)' font-family='Menlo, monospace' font-size='10' letter-spacing='5.2' fill='rgba(29,26,22,0.14)'%3ECASE FILES %E2%80%94 2024 THROUGH 2026%3C/text%3E%3C/svg%3E");
 }
 
 /* Dock: tactile press on tap */

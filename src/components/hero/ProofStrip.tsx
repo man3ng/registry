@@ -12,9 +12,24 @@ import { useEffect, useRef } from "react";
 import { animate, useInView, useReducedMotion } from "motion/react";
 
 const CELLS = [
-  { label: "IMAGE VULNS CUT", value: "50–60%", count: null },
-  { label: "DEPLOY TIME", value: "Halved", count: null },
-  { label: "USERS SERVED", value: "1,500+", count: 1500 as number | null },
+  {
+    label: "IMAGE VULNS CUT",
+    value: "50–60%",
+    note: "scanned container images",
+    count: null,
+  },
+  {
+    label: "DEPLOY TIME",
+    value: "Halved",
+    note: "CI/CD pipeline builds",
+    count: null,
+  },
+  {
+    label: "USERS SERVED",
+    value: "1,500+",
+    note: "ResNet campus support",
+    count: 1500 as number | null,
+  },
 ] as const;
 
 export default function ProofStrip() {
@@ -64,6 +79,7 @@ export default function ProofStrip() {
                 m.value
               )}
             </p>
+            <p className="mt-1.5 text-[12.5px] leading-snug text-soft">{m.note}</p>
           </div>
         ))}
       </div>
