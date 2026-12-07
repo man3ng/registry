@@ -49,6 +49,10 @@ export default function RootLayout({
         </a>
         <div aria-hidden="true" className="marginalia-left" />
         <div aria-hidden="true" className="marginalia-right" />
+        <div aria-hidden="true" className="crop-mark crop-tl" />
+        <div aria-hidden="true" className="crop-mark crop-tr" />
+        <div aria-hidden="true" className="crop-mark crop-bl" />
+        <div aria-hidden="true" className="crop-mark crop-br" />
         {children}
         <RouteStamp />
         <PillDock />

@@ -67,7 +67,7 @@ export default function Home() {
           <ul className="mt-6">
             {workbooks.map((w) => (
               <li key={w.id} className="rule-dashed">
-                <Link href={w.href} className="ledger-row group relative block px-3 py-7 sm:px-5">
+                <Link href={w.href} className="ledger-row group relative block px-3 py-6 sm:px-5">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
                     <span className="meta">
                       {w.id} · {w.kind}
@@ -120,7 +120,7 @@ export default function Home() {
             </ul>
             <Link
               href="/archive"
-              className="mt-5 inline-block font-meta text-[11px] uppercase tracking-[0.12em] text-stamp underline underline-offset-4"
+              className="link-draw mt-5 inline-block font-meta text-[11px] uppercase tracking-[0.12em] text-stamp"
             >
               Full registry →
             </Link>
@@ -141,7 +141,7 @@ export default function Home() {
             </ul>
             <Link
               href="/notes"
-              className="mt-5 inline-block font-meta text-[11px] uppercase tracking-[0.12em] text-stamp underline underline-offset-4"
+              className="link-draw mt-5 inline-block font-meta text-[11px] uppercase tracking-[0.12em] text-stamp"
             >
               Read the notes →
             </Link>

@@ -25,7 +25,7 @@ export function WardrobeCase() {
             href="https://man3ng.github.io/wardrobe/"
             target="_blank"
             rel="noreferrer"
-            className="text-stamp underline underline-offset-4"
+            className="link-draw text-stamp"
           >
             man3ng.github.io/wardrobe
           </a>

@@ -21,7 +21,15 @@ export function EntryHeader({
   dek: string;
 }) {
   return (
-    <header>
+    <header className="relative">
+      <span
+        aria-hidden="true"
+        className="ghost-numeral hidden sm:block"
+        style={{
+          backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='200'%3E%3Ctext x='150' y='168' text-anchor='middle' font-family='Georgia, serif' font-size='150' letter-spacing='-4' fill='rgba(29,26,22,0.045)'%3E${id.replace("TRI-", "")}%3C/text%3E%3C/svg%3E")`,
+        }}
+      />
+      <div className="relative">
       <div className="meta flex flex-wrap items-baseline gap-x-3 gap-y-1.5">
         <span>
           {id} · {kind}
@@ -37,6 +45,7 @@ export function EntryHeader({
         {title}
       </h1>
       <p className="meta mt-5 text-stamp">{dek}</p>
+      </div>
     </header>
   );
 }
@@ -147,14 +156,14 @@ export function SideRail({
         <p className="mt-1.5 text-[14px] leading-[1.55] text-ink/85">{stack}</p>
 
         <p className="meta mt-7 text-[10px]">On the record</p>
-        <ul className="mt-2 space-y-2">
+        <ul className="mt-1.5 space-y-2">
           {links.map((l) => (
             <li key={l.href}>
               <a
                 href={l.href}
                 target={l.href.startsWith("http") ? "_blank" : undefined}
                 rel="noreferrer"
-                className="font-meta text-[11px] uppercase tracking-[0.1em] text-stamp underline underline-offset-4"
+                className="link-draw font-meta text-[11px] uppercase tracking-[0.1em] text-stamp"
               >
                 {l.label} →
               </a>

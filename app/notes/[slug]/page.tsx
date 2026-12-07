@@ -34,7 +34,7 @@ export default async function NotePage({ params }: NotePageProps) {
     >
       <Link
         href="/notes"
-        className="font-meta text-[11px] uppercase tracking-[0.12em] text-soft underline underline-offset-4"
+        className="link-draw font-meta text-[11px] uppercase tracking-[0.12em] text-soft"
       >
         ← All field notes
       </Link>
