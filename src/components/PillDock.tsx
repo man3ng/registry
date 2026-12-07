@@ -16,6 +16,7 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { contact } from "@/lib/records";
+import { resume } from "@/lib/assets";
 
 type NavItem = { href: string; label: string; icon: React.ReactNode };
 
@@ -269,7 +270,7 @@ export default function PillDock() {
               </a>
             </div>
             <a
-              href="/resume.pdf"
+              href={resume}
               target="_blank"
               rel="noreferrer"
               className="ledger-row flex h-11 items-center justify-center rounded-full border border-ink/40 px-4 font-meta text-[11px] uppercase tracking-[0.12em] text-ink/80 hover:border-ink"

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { contact } from "@/lib/records";
+import { headshot, resume } from "@/lib/assets";
 
 export const metadata: Metadata = {
   title: "About — Tri Nguyen, The Registrar",
@@ -45,7 +46,7 @@ export default function AboutPage() {
       <div className="mt-8 flex flex-col gap-10 sm:flex-row sm:items-start">
         {/* eslint-disable-next-line @next/next/no-img-element -- decorative placeholder card, swaps for a real photo later */}
         <img
-          src="/headshot.svg"
+          src={headshot}
           alt="Placeholder portrait: registry ID card for Tri Nguyen, photo pending"
           width={220}
           height={264}
@@ -86,7 +87,7 @@ export default function AboutPage() {
               LinkedIn
             </a>
             <a
-              href="/resume.pdf"
+              href={resume}
               target="_blank"
               rel="noreferrer"
               className="font-meta text-[11px] uppercase tracking-[0.12em] text-soft underline underline-offset-4"

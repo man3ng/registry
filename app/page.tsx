@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { archiveEntries, workbooks } from "@/lib/records";
 import { getNotes } from "@/lib/notes";
+import { resume } from "@/lib/assets";
 import LedgerHeader from "@/components/hero/LedgerHeader";
 import ValidatedStamp from "@/components/hero/ValidatedStamp";
 import ProofStrip from "@/components/hero/ProofStrip";
@@ -46,7 +47,7 @@ export default function Home() {
             View the records
           </a>
           <a
-            href="/resume.pdf"
+            href={resume}
             target="_blank"
             rel="noreferrer"
             className="flex h-11 w-full items-center justify-center rounded-full bg-ink px-5 font-meta text-[11px] uppercase tracking-[0.12em] text-paper transition-colors hover:bg-ink/85 sm:w-auto"
