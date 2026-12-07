@@ -508,3 +508,102 @@ button:active .dock-icon {
     scroll-behavior: auto !important;
   }
 }
+
+/* ============================================================
+   v1.6 — effects kill switch, scroll-drawn rules, print case file
+   ============================================================ */
+
+/* EFFECTS OFF — visitor kill switch (html.effects-off, set by EffectsSwitch).
+   Mirrors the reduced-motion guarantee: every animation and transition dies. */
+html.effects-off *,
+html.effects-off *::before,
+html.effects-off *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* Scroll-drawn ledger rules — the paper feels ruled live as you read.
+   Progressive enhancement: replaces the mount-time squish-draw with a
+   view()-timeline draw on a pseudo-element (row content never squishes).
+   Browsers without scroll timelines keep the mount draw. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .rule,
+    .rule-dashed {
+      border-top-color: transparent;
+      position: relative;
+    }
+    .rule::before,
+    .rule-dashed::before {
+      content: "";
+      position: absolute;
+      top: -1px;
+      left: 0;
+      right: 0;
+      border-top: 1px solid var(--color-line);
+      transform-origin: left center;
+      animation: rule-draw-scroll linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+    .rule-dashed::before {
+      border-top-style: dashed;
+    }
+    /* the mount draw is superseded by the scroll draw */
+    .route-enter .rule,
+    .route-enter .rule-dashed {
+      animation: none;
+    }
+  }
+}
+@keyframes rule-draw-scroll {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* PRINT — Ctrl+P yields a clean typewriter case file: ink on white,
+   no dock/grain/marginalia, external URLs printed after their links. */
+@media print {
+  body {
+    background: #fff;
+    color: #111;
+  }
+  body::before,
+  body::after,
+  .dock,
+  .skip-link,
+  .effects-switch,
+  .crop-mark,
+  .marginalia-left,
+  .marginalia-right,
+  .route-stamp {
+    display: none !important;
+  }
+  .rule,
+  .rule-dashed {
+    border-top-color: #999;
+    position: static;
+  }
+  .rule::before,
+  .rule-dashed::before {
+    display: none;
+  }
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 9px;
+    color: #444;
+    word-break: break-all;
+  }
+  figure,
+  .stamp-chip,
+  .stamp-hero {
+    break-inside: avoid;
+  }
+  main {
+    max-width: 100%;
+  }
+}

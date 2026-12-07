@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { workbooks } from "@/lib/records";
 import { EntryHeader, SideRail } from "@/components/workbook/WorkbookShell";
+import { VisitMarker } from "@/components/VisitStamp";
 import { DatahubCase, SnowCase, WardrobeCase } from "@/components/workbook/cases";
 
 type Slug = (typeof workbooks)[number]["slug"];
@@ -69,6 +70,7 @@ export default async function WorkEntryPage({ params }: WorkEntryProps) {
       >
         ← Service records
       </Link>
+      <VisitMarker slug={slug} />
 
       <div className="mt-10">
         <EntryHeader

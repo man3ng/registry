@@ -5,6 +5,8 @@ import { resume } from "@/lib/assets";
 import LedgerHeader from "@/components/hero/LedgerHeader";
 import ValidatedStamp from "@/components/hero/ValidatedStamp";
 import ProofStrip from "@/components/hero/ProofStrip";
+import { RowStamp } from "@/components/VisitStamp";
+import buildStamp from "@/generated/buildStamp.json";
 
 const STATEMENT = "Bad data doesn’t get past me.";
 
@@ -44,8 +46,10 @@ export default function Home() {
         </p>
         <p className="meta mt-2.5">San Diego</p>
         <p className="mt-4 max-w-[60ch] text-[17px] leading-[1.6] text-ink/85 [text-wrap:balance]">
-          ServiceNow developer at UCSD ITS · before that, DevOps on the
-          DataHub ML cluster
+          ServiceNow developer at UCSD ITS ·{" "}
+          <span className="whitespace-nowrap">
+            before that, DevOps on the DataHub ML cluster
+          </span>
         </p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
           <a
@@ -80,6 +84,7 @@ export default function Home() {
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
                     <span className="meta">
                       {w.id} · {w.kind}
+                      <RowStamp slug={w.href.replace("/work/", "")} />
                     </span>
                     <span className="relative">
                       <span className="meta transition-opacity duration-200 group-hover:opacity-0">
@@ -167,6 +172,10 @@ export default function Home() {
             <p className="meta">© 2026 Tri Nguyen — The Registry</p>
             <p className="meta">San Diego, CA</p>
           </div>
+          <p className="meta mt-3 text-ink/50">
+            Filed {buildStamp.date} · build {buildStamp.sha} · gates at this
+            build: Lighthouse 100s · axe 0
+          </p>
         </div>
       </footer>
     </>

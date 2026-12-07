@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Fraunces, Inter, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import PillDock from "@/components/PillDock";
-import InspectLens from "@/components/InspectLens";
+import EffectsSwitch from "@/components/EffectsSwitch";
 import RouteStamp from "@/components/RouteStamp";
 
 const fraunces = Fraunces({
@@ -56,7 +56,7 @@ export default function RootLayout({
         <div aria-hidden="true" className="crop-mark crop-br" />
         {children}
         <RouteStamp />
-        <InspectLens />
+        <EffectsSwitch />
         <PillDock />
       </body>
     </html>
