@@ -174,7 +174,8 @@ export default function Home() {
           </div>
           <p className="meta mt-3 text-ink/50">
             Filed {buildStamp.date} · build {buildStamp.sha} · gates at this
-            build: Lighthouse 100s · axe 0
+            build: Lighthouse 100s · axe 0 · type{" "}
+            <span className="font-medium">qc</span> to re-stamp the record
           </p>
         </div>
       </footer>

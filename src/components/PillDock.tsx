@@ -300,6 +300,20 @@ export default function PillDock() {
                   href={item.href}
                   aria-label={item.label}
                   aria-current={active ? "page" : undefined}
+                  onClick={(e) => {
+                    // Same-route clicks: Next no-ops, so handle them by hand.
+                    if (item.href === "/" && pathname === "/") {
+                      e.preventDefault();
+                      window.scrollTo({ top: 0 });
+                      history.replaceState(null, "", window.location.pathname);
+                      setHash("");
+                    } else if (item.href === "/#records" && pathname === "/") {
+                      e.preventDefault();
+                      document.getElementById("records")?.scrollIntoView();
+                      history.replaceState(null, "", "#records");
+                      setHash("#records");
+                    }
+                  }}
                   className="group relative flex w-full flex-col items-center justify-center gap-0.5 h-11 sm:h-11 sm:w-11 sm:flex-row rounded-full text-ink/80 hover:text-ink"
                 >
                   <span className="dock-icon [&>svg]:size-5" aria-hidden="true">

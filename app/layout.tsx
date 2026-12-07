@@ -3,6 +3,8 @@ import { Fraunces, Inter, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import PillDock from "@/components/PillDock";
 import EffectsSwitch from "@/components/EffectsSwitch";
+import DockGlass from "@/components/DockGlass";
+import QcEgg from "@/components/QcEgg";
 import RouteStamp from "@/components/RouteStamp";
 
 const fraunces = Fraunces({
@@ -55,8 +57,17 @@ export default function RootLayout({
         <div aria-hidden="true" className="crop-mark crop-bl" />
         <div aria-hidden="true" className="crop-mark crop-br" />
         {children}
+        {/* ink-bleed filter — stamps print like real rubber ink, not vectors */}
+        <svg aria-hidden="true" width="0" height="0" style={{ position: "absolute" }}>
+          <filter id="ink-bleed">
+            <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" result="n" />
+            <feDisplacementMap in="SourceGraphic" in2="n" scale="0.9" />
+          </filter>
+        </svg>
         <RouteStamp />
         <EffectsSwitch />
+        <DockGlass />
+        <QcEgg />
         <PillDock />
       </body>
     </html>

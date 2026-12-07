@@ -61,7 +61,8 @@ export default function AboutPage() {
             doesn&apos;t get past — validated enterprise forms,
             vulnerability-scanning pipelines, and release processes that keep
             QA honest. I care about the 10%: the detail that makes a record
-            trustworthy.
+            trustworthy. Off the clock I run QC on{" "}
+            <span className="redacted">replica jerseys</span>.
           </p>
           <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
             <a

@@ -607,3 +607,45 @@ html.effects-off *::after {
     max-width: 100%;
   }
 }
+
+/* ============================================================
+   v1.7 — effects-off end-states, ink-bleed stamps, redactions
+   ============================================================ */
+
+/* EFFECTS OFF end-states: some elements' NATURAL state is hidden/offset and
+   the animation carries them to visible — killing the animation alone would
+   strand them (the disappearing-title bug). Force the visible end-state. */
+html.effects-off {
+  scroll-behavior: auto;
+}
+html.effects-off .word-rise {
+  transform: none !important;
+}
+html.effects-off .route-stamp {
+  display: none !important;
+}
+
+/* Ink-bleed — stamps render like real rubber ink (feTurbulence displacement,
+   no animation, no motion cost). Applied to every stamp chip. */
+.stamp-chip,
+.stamp-hero {
+  filter: url(#ink-bleed);
+}
+
+/* Redaction — CLASSIFIED-file flavor on non-credential asides. Text stays in
+   the DOM (screen readers read it); sighted visitors hover to declassify. */
+.redacted {
+  background: var(--color-ink);
+  color: transparent;
+  border-radius: 1px;
+  padding: 0 0.12em;
+  cursor: default;
+  transition:
+    background 160ms ease,
+    color 160ms ease;
+}
+.redacted:hover,
+.redacted:active {
+  background: color-mix(in srgb, var(--color-ink) 14%, transparent);
+  color: inherit;
+}
