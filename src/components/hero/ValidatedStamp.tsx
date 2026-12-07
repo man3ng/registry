@@ -10,7 +10,7 @@
  * Typing "qc" anywhere re-slams it (the colophon hints at this).
  */
 
-import { useEffect, useSyncExternalStore } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import { motion, useAnimationControls, useReducedMotion } from "motion/react";
 import { effectsStore } from "@/lib/effectsStore";
 import buildStamp from "@/generated/buildStamp.json";
@@ -33,14 +33,18 @@ export default function ValidatedStamp() {
   const settle = -7 + seededOffset(buildStamp.sha);
   const raised = settle - 4;
 
+  const slammed = useRef(false);
   useEffect(() => {
     if (reduced || !effectsOn) return;
-    controls.start({
-      scale: [1.22, 1],
-      rotate: [raised, settle],
-      opacity: [0, 1],
-      transition: { type: "spring", stiffness: 420, damping: 26, delay: 0.9 },
-    });
+    if (!slammed.current) {
+      slammed.current = true;
+      controls.start({
+        scale: [1.22, 1],
+        rotate: [raised, settle],
+        opacity: [0, 1],
+        transition: { type: "spring", stiffness: 420, damping: 26, delay: 0.9 },
+      });
+    }
     const onQc = () =>
       controls.start({
         scale: [1.3, 1],
@@ -49,7 +53,30 @@ export default function ValidatedStamp() {
         transition: { type: "spring", stiffness: 420, damping: 26 },
       });
     window.addEventListener("registry:qc", onQc);
-    return () => window.removeEventListener("registry:qc", onQc);
+    // The egg itself: typing "qc" anywhere re-slams the record.
+    let buf = "";
+    const onKey = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement | null;
+      if (
+        t &&
+        (t.tagName === "INPUT" ||
+          t.tagName === "TEXTAREA" ||
+          t.isContentEditable)
+      ) {
+        return;
+      }
+      if (e.key.length !== 1) return;
+      buf = (buf + e.key.toLowerCase()).slice(-2);
+      if (buf === "qc") {
+        buf = "";
+        onQc();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("registry:qc", onQc);
+      window.removeEventListener("keydown", onKey);
+    };
   }, [controls, reduced, effectsOn, raised, settle]);
 
   return (

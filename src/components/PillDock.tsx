@@ -214,12 +214,15 @@ export default function PillDock() {
           inert={!open}
           className="sheet fixed z-50 rounded-lg p-5 shadow-[0_10px_36px_rgba(29,26,22,0.10)]
             left-3 right-3 bottom-[calc(env(safe-area-inset-bottom)+76px)]
-            sm:left-1/2 sm:right-auto sm:bottom-28 sm:w-[340px] sm:-translate-x-1/2"
+            sm:left-auto sm:right-[88px] sm:bottom-auto sm:top-1/2 sm:w-[340px] sm:-translate-y-1/2"
           style={{ pointerEvents: open ? "auto" : "none" }}
           initial={reduced ? false : { opacity: 0, y: 14, scale: 0.98 }}
           animate={
             open ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 14, scale: 0.98 }
           }
+          /* y-slide is the mobile gesture; on the rail the -translate-y-1/2
+             centering lives on the element, so the spring reads as a lift
+             from the spine either way */
           transition={reduced ? { duration: 0 } : open ? SPRING : EXIT_TWEEN}
           onAnimationComplete={() => {
             if (!open) setMounted(false);
@@ -284,13 +287,13 @@ export default function PillDock() {
       {/* The dock — bottom-center pill (desktop) / full-width bar (mobile) */}
       <nav
         aria-label="Primary"
-        className="dock dock-enter fixed z-50 bottom-[calc(env(safe-area-inset-bottom)+10px)] left-2 right-2 rounded-full
-          sm:bottom-4 sm:inset-x-auto sm:left-1/2 sm:right-auto sm:-translate-x-1/2"
+        className="dock dock-enter fixed z-50 bottom-0 left-0 right-0 rounded-none border-x-0 border-b-0
+          sm:bottom-auto sm:left-auto sm:right-3 sm:top-1/2 sm:-translate-y-1/2 sm:rounded-[2px] sm:border-x sm:border-b"
       >
         <ul
           className="flex items-stretch justify-around
             px-1 py-1
-            sm:gap-1 sm:px-1.5 sm:py-1.5"
+            sm:flex-col sm:gap-1 sm:px-1.5 sm:py-1.5"
         >
           {NAV.map((item) => {
             const active = isActive(item.href);
@@ -321,26 +324,27 @@ export default function PillDock() {
                   </span>
                   <span
                     className="hidden font-meta text-[10px] uppercase tracking-[0.1em]
-                      sm:block sm:absolute sm:bottom-full sm:mb-2 sm:whitespace-nowrap
+                      sm:block sm:absolute sm:right-full sm:mr-2.5 sm:top-1/2 sm:-translate-y-1/2 sm:whitespace-nowrap
                       sm:rounded sm:bg-raised sm:border sm:border-line sm:px-2 sm:py-1
                       sm:opacity-0 sm:transition-opacity sm:duration-150
                       sm:group-hover:opacity-100 sm:group-focus-visible:opacity-100"
                   >
-                    {item.label}
+                    {"\u00a70"}
+                    {NAV.indexOf(item) + 1} {item.label}
                   </span>
                   {active && !open && (
                     <motion.span
                       layoutId="dock-active-dot"
                       aria-hidden="true"
                       transition={{ type: "spring", stiffness: 420, damping: 30 }}
-                      className="absolute top-1 left-1/2 -ml-[3px] w-1.5 h-1.5 rounded-full bg-stamp"
+                      className="absolute left-[2.5px] top-1 sm:left-[2.5px] sm:top-1/2 sm:-translate-y-1/2 w-1.5 h-1.5 rounded-full bg-stamp"
                     />
                   )}
                 </Link>
               </li>
             );
           })}
-          <li className="flex-1 sm:flex-none sm:ml-1 sm:pl-1.5 border-l border-line">
+          <li className="flex-1 sm:flex-none sm:my-1 sm:ml-0 sm:pl-0 border-l border-line sm:border-l-0 sm:border-t sm:pt-1.5">
             <button
               ref={triggerRef}
               onClick={() => (open ? closeSheet() : openSheet())}
@@ -359,7 +363,7 @@ export default function PillDock() {
                 />
               )}
               <span
-                className="hidden font-meta text-[10px] uppercase tracking-[0.1em] sm:block sm:absolute sm:bottom-full sm:mb-2 sm:whitespace-nowrap
+                className="hidden font-meta text-[10px] uppercase tracking-[0.1em] sm:block sm:absolute sm:right-full sm:mr-2.5 sm:top-1/2 sm:-translate-y-1/2 sm:whitespace-nowrap
                   sm:rounded sm:bg-raised sm:border sm:border-line sm:px-2 sm:py-1
                   sm:opacity-0 sm:transition-opacity sm:duration-150
                   sm:group-hover:opacity-100 sm:group-focus-visible:opacity-100"

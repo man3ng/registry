@@ -53,7 +53,7 @@ export default function AboutPage() {
           className="w-[220px] shrink-0 rounded-sm border border-line"
         />
         <div>
-          <h1 className="display-wonk font-display text-[clamp(30px,5vw,44px)] font-medium leading-tight">
+          <h1 className="display-wonk font-display text-[clamp(34px,5.5vw,52px)] font-medium leading-tight">
             Tri Nguyen
           </h1>
           <p className="mt-5 max-w-[62ch] text-[15px] leading-[1.65] text-ink/80">
@@ -100,11 +100,11 @@ export default function AboutPage() {
       </div>
 
       <section aria-label="Service history" className="mt-16">
-        <h2 className="meta px-3 sm:px-5 font-medium">Service history</h2>
+        <h2 className="meta font-medium">Service history</h2>
         <ol className="mt-6">
           {TIMELINE.map((t) => (
             <li key={t.role} className="rule-dashed">
-              <div className="ledger-row px-3 py-5 sm:px-5">
+              <div className="ledger-row py-5">
                 <p className="meta">{t.year}</p>
                 <h3 className="mt-1.5 font-display text-[19px] font-medium">
                   {t.role}

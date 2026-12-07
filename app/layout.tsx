@@ -3,8 +3,6 @@ import { Fraunces, Inter, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import PillDock from "@/components/PillDock";
 import EffectsSwitch from "@/components/EffectsSwitch";
-import DockGlass from "@/components/DockGlass";
-import QcEgg from "@/components/QcEgg";
 import RouteStamp from "@/components/RouteStamp";
 
 const fraunces = Fraunces({
@@ -51,7 +49,6 @@ export default function RootLayout({
           Skip to content
         </a>
         <div aria-hidden="true" className="marginalia-left" />
-        <div aria-hidden="true" className="marginalia-right" />
         <div aria-hidden="true" className="crop-mark crop-tl" />
         <div aria-hidden="true" className="crop-mark crop-tr" />
         <div aria-hidden="true" className="crop-mark crop-bl" />
@@ -66,8 +63,6 @@ export default function RootLayout({
         </svg>
         <RouteStamp />
         <EffectsSwitch />
-        <DockGlass />
-        <QcEgg />
         <PillDock />
       </body>
     </html>

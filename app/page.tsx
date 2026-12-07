@@ -15,7 +15,7 @@ export default function Home() {
     <>
       <main id="main" className="flex-1">
       {/* HERO — the ledger processes a new entry: TRI-000, the visitor */}
-      <section className="mx-auto w-full max-w-[900px] px-6 pb-10 sm:pb-14 pt-[11vh] sm:pt-[13vh]">
+      <section className="mx-auto w-full max-w-[900px] px-6 pb-10 sm:pb-14 pt-24 sm:pt-[13vh]">
         <LedgerHeader />
         <div className="relative">
           <h1
@@ -37,17 +37,17 @@ export default function Home() {
           </h1>
           {/* the stamp lands ON the record — overlapping the hed's tail like a
               real rubber stamp; in flow on mobile */}
-          <div className="mt-6 sm:absolute sm:right-[1%] sm:top-[68%] sm:mt-0">
+          <div className="-mt-7 flex justify-end pr-1 sm:absolute sm:right-[3%] sm:top-[78%] sm:mt-0 sm:block sm:pr-0">
             <ValidatedStamp />
           </div>
         </div>
-        <p className="mt-6 font-display text-[16px] italic text-ink">
+        <p className="mt-7 font-display text-[16px] italic text-ink">
           By Tri Nguyen
         </p>
-        <p className="meta mt-2.5">San Diego</p>
-        <p className="mt-4 max-w-[60ch] text-[17px] leading-[1.6] text-ink/85 [text-wrap:balance]">
+        <p className="meta mt-3">San Diego</p>
+        <p className="mt-5 max-w-[60ch] text-[15.5px] leading-[1.6] text-ink/85 [text-wrap:balance] sm:text-[17px]">
           ServiceNow developer at UCSD ITS ·{" "}
-          <span className="whitespace-nowrap">
+          <span className="sm:whitespace-nowrap">
             before that, DevOps on the DataHub ML cluster
           </span>
         </p>
@@ -74,13 +74,12 @@ export default function Home() {
 
       {/* SERVICE RECORDS — the workbooks */}
       <section id="records" className="scroll-mt-6 reveal">
-        <div className="mx-auto w-full max-w-[900px] px-6 py-16">
-          <div className="rule" />
-          <p className="meta mt-6 px-3 sm:px-5">Service records — selected work</p>
+        <div className="mx-auto w-full max-w-[900px] px-6 pt-6 pb-16">
+          <p className="meta mt-6">Service records — selected work</p>
           <ul className="mt-6">
             {workbooks.map((w) => (
               <li key={w.id} className="rule-dashed">
-                <Link href={w.href} className="ledger-row group relative block px-3 py-6 sm:px-5">
+                <Link href={w.href} className="ledger-row group relative block py-6">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
                     <span className="meta">
                       {w.id} · {w.kind}
@@ -122,7 +121,7 @@ export default function Home() {
                     href={a.href}
                     target="_blank"
                     rel="noreferrer"
-                    className="ledger-row flex flex-wrap items-baseline justify-between gap-2 px-3 py-3"
+                    className="ledger-row flex flex-wrap items-baseline justify-between gap-2 py-3"
                   >
                     <span className="font-display text-[17px]">{a.title}</span>
                     <span className="meta">
@@ -146,7 +145,7 @@ export default function Home() {
                 <li key={n.slug} className="rule-dashed">
                   <Link
                     href={`/notes/${n.slug}`}
-                    className="ledger-row block px-3 py-3 font-display text-[17px]"
+                    className="ledger-row block py-3 font-display text-[17px]"
                   >
                     {n.title}
                   </Link>

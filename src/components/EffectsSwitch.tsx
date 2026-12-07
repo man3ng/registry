@@ -34,7 +34,7 @@ export default function EffectsSwitch() {
       onClick={() => effectsStore.set(!on)}
       aria-pressed={on}
       title="Page motion and transitions"
-      className="effects-switch meta fixed bottom-[calc(env(safe-area-inset-bottom,0px)+84px)] right-4 z-[60] flex items-center gap-2 rounded-full border border-line bg-paper-raised/90 px-3 py-1.5 text-[10.5px] tracking-[0.14em] text-ink/70 transition-colors hover:border-ink/40 hover:text-ink sm:bottom-[calc(env(safe-area-inset-bottom,0px)+14px)]"
+      className="effects-switch meta fixed left-4 top-4 z-[60] flex items-center gap-2 rounded-[2px] border border-line bg-paper-raised/90 px-3 py-1.5 text-[10.5px] tracking-[0.14em] text-ink/70 transition-colors hover:border-ink/40 hover:text-ink sm:left-auto sm:right-3 sm:top-[calc(50%+178px)]"
     >
       <span
         aria-hidden="true"
