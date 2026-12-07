@@ -37,7 +37,7 @@ export default function Home() {
           </h1>
           {/* the stamp lands ON the record — overlapping the hed's tail like a
               real rubber stamp; in flow on mobile */}
-          <div className="-mt-7 flex justify-end pr-1 sm:absolute sm:right-[3%] sm:top-[78%] sm:mt-0 sm:block sm:pr-0">
+          <div className="-mt-7 flex justify-end pr-1 sm:absolute sm:right-[4%] sm:top-[88%] sm:mt-0 sm:block sm:pr-0">
             <ValidatedStamp />
           </div>
         </div>

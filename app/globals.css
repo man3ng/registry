@@ -161,6 +161,15 @@ body {
   background: var(--color-raised);
 }
 
+/* While the contact sheet is open, the rail's hover labels vanish — they
+   float over the sheet and stole clicks from its close button. */
+.dock[data-sheet-open="true"] .dock-label {
+  opacity: 0 !important;
+}
+.dock[data-sheet-open="true"] .dock-icon {
+  opacity: 0.35;
+}
+
 /* The dock — static frosted glass (never animate backdrop-filter).
    Desktop rail reads as a ledger thumb-index: square tabs, hairline rule,
    no glossy capsule. Mobile keeps the soft bottom bar. */
@@ -626,9 +635,6 @@ html.effects-off *::after {
 /* EFFECTS OFF end-states: some elements' NATURAL state is hidden/offset and
    the animation carries them to visible — killing the animation alone would
    strand them (the disappearing-title bug). Force the visible end-state. */
-html.effects-off {
-  scroll-behavior: auto;
-}
 html.effects-off .word-rise {
   transform: none !important;
 }

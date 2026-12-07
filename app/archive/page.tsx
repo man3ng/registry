@@ -25,7 +25,7 @@ export default function ArchivePage() {
       <div className="mt-10 overflow-x-auto">
         <table className="w-full min-w-[560px] border-collapse text-left">
           <thead>
-            <tr className="rule-dashed">
+            <tr className="border-t border-dashed border-line">
               <th className="meta py-3 pr-4 font-medium">ID</th>
               <th className="meta py-3 pr-4 font-medium">Year</th>
               <th className="meta py-3 pr-4 font-medium">Name</th>
@@ -36,7 +36,7 @@ export default function ArchivePage() {
           <tbody>
             {archiveEntries.map((a) => (
               <tr key={a.id} className="ledger-row align-baseline border-b border-line/60">
-                <td className="py-4 pr-4">
+                <td className="whitespace-nowrap py-4 pr-4">
                   <span className="meta">{a.id}</span>
                 </td>
                 <td className="py-4 pr-4">
@@ -56,7 +56,7 @@ export default function ArchivePage() {
                   <span className="meta">{a.dek}</span>
                 </td>
                 <td className="py-4">
-                  <span className={'font-meta text-[11px] font-medium uppercase tracking-[0.12em]' + (a.status === 'LIVE' ? ' text-validate' : ' text-soft')}>
+                  <span className={'inline-block whitespace-nowrap rounded-[2px] border px-1.5 py-0.5 font-meta text-[10.5px] font-medium uppercase tracking-[0.12em] ' + (a.status === 'LIVE' ? 'border-validate/40 text-validate' : 'border-line text-soft')}>
                     {a.status}
                   </span>
                 </td>

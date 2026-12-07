@@ -13,9 +13,10 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { contact } from "@/lib/records";
+import { effectsStore } from "@/lib/effectsStore";
 import { resume } from "@/lib/assets";
 
 type NavItem = { href: string; label: string; icon: React.ReactNode };
@@ -82,6 +83,11 @@ const EXIT_TWEEN = { duration: 0.22, ease: [0.22, 1, 0.36, 1] as const };
 export default function PillDock() {
   const pathname = usePathname();
   const reduced = useReducedMotion();
+  const effectsOn = useSyncExternalStore(
+    effectsStore.subscribe,
+    effectsStore.get,
+    () => true,
+  );
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const [hash, setHash] = useState("");
@@ -170,7 +176,10 @@ export default function PillDock() {
 
   const isActive = (href: string) => {
     if (href === "/") return pathname === "/" && hash !== "#records";
-    if (href === "/#records") return pathname === "/" && hash === "#records";
+    if (href === "/#records")
+      return (
+        (pathname === "/" && hash === "#records") || pathname.startsWith("/work")
+      );
     return pathname === href;
   };
 
@@ -199,12 +208,21 @@ export default function PillDock() {
           style={{ pointerEvents: open ? "auto" : "none" }}
           initial={false}
           animate={{ opacity: open ? 1 : 0 }}
-          transition={reduced ? { duration: 0 } : { duration: 0.16 }}
+          transition={reduced || !effectsOn ? { duration: 0 } : { duration: 0.16 }}
         />
       )}
 
-      {/* Contact sheet — springs up, tweens out; unmount guaranteed by timer */}
+      {/* Contact sheet — springs up, tweens out; unmount guaranteed by timer.
+          The OUTER div owns placement (incl. the -translate-y-1/2 centering);
+          motion animates the INNER div only — an inline transform on the same
+          element would clobber the Tailwind translate and drop the sheet low
+          (the unclickable-X report). */}
       {mounted && (
+        <div
+          className="fixed z-50
+            left-3 right-3 bottom-[calc(env(safe-area-inset-bottom)+76px)]
+            sm:left-1/2 sm:right-auto sm:bottom-auto sm:top-1/2 sm:w-[340px] sm:-translate-x-1/2 sm:-translate-y-1/2"
+        >
         <motion.div
           ref={sheetRef}
           role="dialog"
@@ -212,18 +230,19 @@ export default function PillDock() {
           aria-label="Contact"
           aria-hidden={!open}
           inert={!open}
-          className="sheet fixed z-50 rounded-lg p-5 shadow-[0_10px_36px_rgba(29,26,22,0.10)]
-            left-3 right-3 bottom-[calc(env(safe-area-inset-bottom)+76px)]
-            sm:left-auto sm:right-[88px] sm:bottom-auto sm:top-1/2 sm:w-[340px] sm:-translate-y-1/2"
+          className="sheet rounded-lg p-5 shadow-[0_10px_36px_rgba(29,26,22,0.10)]"
           style={{ pointerEvents: open ? "auto" : "none" }}
-          initial={reduced ? false : { opacity: 0, y: 14, scale: 0.98 }}
+          initial={reduced || !effectsOn ? false : { opacity: 0, y: 14, scale: 0.98 }}
           animate={
             open ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 14, scale: 0.98 }
           }
-          /* y-slide is the mobile gesture; on the rail the -translate-y-1/2
-             centering lives on the element, so the spring reads as a lift
-             from the spine either way */
-          transition={reduced ? { duration: 0 } : open ? SPRING : EXIT_TWEEN}
+          transition={
+            reduced || !effectsOn
+              ? { duration: 0 }
+              : open
+                ? SPRING
+                : EXIT_TWEEN
+          }
           onAnimationComplete={() => {
             if (!open) setMounted(false);
           }}
@@ -251,7 +270,7 @@ export default function PillDock() {
             <div className="flex justify-center gap-2">
               <button
                 onClick={copyEmail}
-                className="ledger-row flex h-11 items-center justify-center rounded-full bg-ink px-4 font-meta text-[11px] uppercase tracking-[0.12em] text-paper hover:bg-ink/85"
+                className="ledger-row flex h-11 flex-1 items-center justify-center rounded-full bg-ink px-4 font-meta text-[11px] uppercase tracking-[0.12em] text-paper hover:bg-ink/85"
               >
                 {copied ? "Copied" : "Copy"}
               </button>
@@ -259,7 +278,7 @@ export default function PillDock() {
                 href={contact.github}
                 target="_blank"
                 rel="noreferrer"
-                className="ledger-row flex h-11 items-center justify-center rounded-full border border-ink/40 px-4 font-meta text-[11px] uppercase tracking-[0.12em] text-ink/80 hover:border-ink"
+                className="ledger-row flex h-11 flex-1 items-center justify-center rounded-full border border-ink/40 px-3 font-meta text-[11px] uppercase tracking-[0.12em] text-ink/80 hover:border-ink"
               >
                 GitHub
               </a>
@@ -267,7 +286,7 @@ export default function PillDock() {
                 href={contact.linkedin}
                 target="_blank"
                 rel="noreferrer"
-                className="ledger-row flex h-11 items-center justify-center rounded-full border border-ink/40 px-4 font-meta text-[11px] uppercase tracking-[0.12em] text-ink/80 hover:border-ink"
+                className="ledger-row flex h-11 flex-1 items-center justify-center rounded-full border border-ink/40 px-3 font-meta text-[11px] uppercase tracking-[0.12em] text-ink/80 hover:border-ink"
               >
                 LinkedIn
               </a>
@@ -276,17 +295,19 @@ export default function PillDock() {
               href={resume}
               target="_blank"
               rel="noreferrer"
-              className="ledger-row flex h-11 items-center justify-center rounded-full border border-ink/40 px-4 font-meta text-[11px] uppercase tracking-[0.12em] text-ink/80 hover:border-ink"
+              className="ledger-row flex h-11 w-full items-center justify-center rounded-full border border-ink/40 px-4 font-meta text-[11px] uppercase tracking-[0.12em] text-ink/80 hover:border-ink"
             >
               Resume (PDF)
             </a>
           </div>
         </motion.div>
+        </div>
       )}
 
-      {/* The dock — bottom-center pill (desktop) / full-width bar (mobile) */}
+      {/* The dock — bottom bar (mobile) / right-side ledger rail (desktop) */}
       <nav
         aria-label="Primary"
+        data-sheet-open={open}
         className="dock dock-enter fixed z-50 bottom-0 left-0 right-0 rounded-none border-x-0 border-b-0
           sm:bottom-auto sm:left-auto sm:right-3 sm:top-1/2 sm:-translate-y-1/2 sm:rounded-[2px] sm:border-x sm:border-b"
       >
@@ -323,8 +344,9 @@ export default function PillDock() {
                     {item.icon}
                   </span>
                   <span
-                    className="hidden font-meta text-[10px] uppercase tracking-[0.1em]
-                      sm:block sm:absolute sm:right-full sm:mr-2.5 sm:top-1/2 sm:-translate-y-1/2 sm:whitespace-nowrap
+                    aria-hidden="true"
+                    className="dock-label hidden font-meta text-[10px] uppercase tracking-[0.1em]
+                      sm:pointer-events-none sm:block sm:absolute sm:right-full sm:mr-2.5 sm:top-1/2 sm:-translate-y-1/2 sm:whitespace-nowrap
                       sm:rounded sm:bg-raised sm:border sm:border-line sm:px-2 sm:py-1
                       sm:opacity-0 sm:transition-opacity sm:duration-150
                       sm:group-hover:opacity-100 sm:group-focus-visible:opacity-100"
@@ -336,8 +358,12 @@ export default function PillDock() {
                     <motion.span
                       layoutId="dock-active-dot"
                       aria-hidden="true"
-                      transition={{ type: "spring", stiffness: 420, damping: 30 }}
-                      className="absolute left-[2.5px] top-1 sm:left-[2.5px] sm:top-1/2 sm:-translate-y-1/2 w-1.5 h-1.5 rounded-full bg-stamp"
+                      transition={
+                      reduced || !effectsOn
+                        ? { duration: 0 }
+                        : { type: "spring", stiffness: 420, damping: 30 }
+                    }
+                      className="absolute left-1/2 top-[3px] -ml-[3px] w-1.5 h-1.5 rounded-full bg-stamp sm:left-[2.5px] sm:top-1/2 sm:ml-0 sm:-translate-y-1/2"
                     />
                   )}
                 </Link>
@@ -363,7 +389,8 @@ export default function PillDock() {
                 />
               )}
               <span
-                className="hidden font-meta text-[10px] uppercase tracking-[0.1em] sm:block sm:absolute sm:right-full sm:mr-2.5 sm:top-1/2 sm:-translate-y-1/2 sm:whitespace-nowrap
+                aria-hidden="true"
+                className="dock-label hidden font-meta text-[10px] uppercase tracking-[0.1em] sm:pointer-events-none sm:block sm:absolute sm:right-full sm:mr-2.5 sm:top-1/2 sm:-translate-y-1/2 sm:whitespace-nowrap
                   sm:rounded sm:bg-raised sm:border sm:border-line sm:px-2 sm:py-1
                   sm:opacity-0 sm:transition-opacity sm:duration-150
                   sm:group-hover:opacity-100 sm:group-focus-visible:opacity-100"
