@@ -56,8 +56,8 @@ export default function AboutPage() {
             Tri Nguyen
           </h1>
           <p className="mt-5 max-w-[62ch] text-[15px] leading-[1.65] text-ink/80">
-            Final-year UCSD computer science student. I build systems that
-            stop bad data at the source — validated enterprise forms,
+            Final-year UCSD computer science student. I build the gates bad data
+            doesn&apos;t get past — validated enterprise forms,
             vulnerability-scanning pipelines, and release processes that keep
             QA honest. I care about the 10%: the detail that makes a record
             trustworthy.

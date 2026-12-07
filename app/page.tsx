@@ -5,7 +5,7 @@ import LedgerHeader from "@/components/hero/LedgerHeader";
 import ValidatedStamp from "@/components/hero/ValidatedStamp";
 import ProofStrip from "@/components/hero/ProofStrip";
 
-const STATEMENT = "Tri Nguyen builds systems that stop bad data at the source.";
+const STATEMENT = "Bad data doesn't get past me.";
 
 export default function Home() {
   return (

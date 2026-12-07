@@ -27,7 +27,7 @@ const plex = IBM_Plex_Mono({
 export const metadata: Metadata = {
   title: "Tri Nguyen — The Registry",
   description:
-    "Tri Nguyen builds systems that stop bad data at the source. Service records: ServiceNow development at UCSD ITS, DevOps on the DataHub ML cluster, design engineering.",
+    "Tri Nguyen — ServiceNow developer at UCSD ITS. Bad data doesn't get past me: validated enterprise forms, vulnerability-scanning pipelines, design engineering.",
 };
 
 export const viewport: Viewport = {
