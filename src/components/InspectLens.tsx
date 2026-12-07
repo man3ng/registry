@@ -42,6 +42,25 @@ const reducedMotion = {
   },
 };
 
+// Fine-pointer read: the Inspector (lens + toggle) exists only where it can
+// run — touch devices never see the toggle, so it can't obscure the dock.
+const fpListeners = new Set<() => void>();
+const finePointer = {
+  subscribe(l: () => void) {
+    fpListeners.add(l);
+    const mq = window.matchMedia("(pointer: fine)");
+    const onChange = () => fpListeners.forEach((f) => f());
+    mq.addEventListener("change", onChange);
+    return () => {
+      fpListeners.delete(l);
+      mq.removeEventListener("change", onChange);
+    };
+  },
+  get(): boolean {
+    return window.matchMedia("(pointer: fine)").matches;
+  },
+};
+
 // The lens preference is a tiny external store: default ON, remembered
 // opt-out in localStorage, SSR-safe via getServerSnapshot.
 const listeners = new Set<() => void>();
@@ -76,6 +95,11 @@ export default function InspectLens() {
     lensStore.subscribe,
     lensStore.get,
     () => true,
+  );
+  const fine = useSyncExternalStore(
+    finePointer.subscribe,
+    finePointer.get,
+    () => false,
   );
   const [active, setActive] = useState(false);
   const lensRef = useRef<HTMLDivElement>(null);
@@ -146,7 +170,7 @@ export default function InspectLens() {
     lensStore.set(!enabled);
   };
 
-  if (reduced) return null;
+  if (reduced || !fine) return null;
 
   return (
     <>
@@ -174,7 +198,7 @@ export default function InspectLens() {
         onClick={toggle}
         aria-pressed={enabled}
         title="Inspector lens (magnifier)"
-        className="meta fixed bottom-[calc(env(safe-area-inset-bottom,0px)+14px)] right-4 z-[60] flex items-center gap-2 rounded-full border border-line bg-paper-raised/90 px-3 py-1.5 text-[10.5px] tracking-[0.14em] text-ink/70 transition-colors hover:border-ink/40 hover:text-ink"
+        className="meta fixed bottom-[calc(env(safe-area-inset-bottom,0px)+84px)] right-4 z-[60] flex items-center gap-2 rounded-full border border-line bg-paper-raised/90 px-3 py-1.5 text-[10.5px] tracking-[0.14em] text-ink/70 transition-colors hover:border-ink/40 hover:text-ink sm:bottom-[calc(env(safe-area-inset-bottom,0px)+14px)]"
       >
         <span
           aria-hidden="true"
