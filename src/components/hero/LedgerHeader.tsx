@@ -11,7 +11,7 @@
 import { useEffect, useState } from "react";
 import { useReducedMotion } from "motion/react";
 
-const LINE = "THE REGISTRY — ENTRY TRI-000";
+const LINE = "THE REGISTRY";
 
 export default function LedgerHeader() {
   const reduced = useReducedMotion();

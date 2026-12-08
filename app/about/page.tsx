@@ -42,7 +42,7 @@ export default function AboutPage() {
       id="main"
       className="mx-auto w-full max-w-[900px] px-6 pb-[calc(env(safe-area-inset-bottom)+110px)] pt-16"
     >
-      <p className="meta">The registrar — who keeps these records</p>
+      <p className="meta">The registrar</p>
       <div className="mt-8 flex flex-col gap-10 sm:flex-row sm:items-start">
         {/* eslint-disable-next-line @next/next/no-img-element -- decorative placeholder card, swaps for a real photo later */}
         <img

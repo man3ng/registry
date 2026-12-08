@@ -13,21 +13,18 @@ import { animate, useInView, useReducedMotion } from "motion/react";
 
 const CELLS = [
   {
-    label: "IMAGE VULNS CUT",
     value: "50–60%",
-    note: "scanned container images",
+    caption: "Fewer container-image vulnerabilities",
     count: null,
   },
   {
-    label: "DEPLOY TIME",
     value: "Halved",
-    note: "CI/CD pipeline builds",
+    caption: "CI/CD deployment time",
     count: null,
   },
   {
-    label: "USERS SERVED",
     value: "1,500+",
-    note: "ResNet campus support",
+    caption: "ResNet users supported",
     count: 1500 as number | null,
   },
 ] as const;
@@ -60,14 +57,13 @@ export default function ProofStrip() {
       <div className="mx-auto grid w-full max-w-[900px] grid-cols-1 px-6 sm:grid-cols-3">
         {CELLS.map((m, i) => (
           <div
-            key={m.label}
+            key={m.caption}
             className={[
               "py-2.5 sm:py-7",
               i > 0 ? "border-t border-line sm:border-t-0 sm:border-l sm:pl-7" : "sm:pr-7",
             ].join(" ")}
           >
-            <p className="meta">{m.label}</p>
-            <p className="mt-2 font-display text-[clamp(22px,6vw,36px)] font-medium">
+            <p className="font-display text-[clamp(22px,6vw,36px)] font-medium">
               {m.count ? (
                 <>
                   <span className="sr-only">{m.value}</span>
@@ -79,7 +75,7 @@ export default function ProofStrip() {
                 m.value
               )}
             </p>
-            <p className="mt-1.5 text-[12.5px] leading-snug text-soft">{m.note}</p>
+            <p className="mt-1.5 text-[12.5px] leading-snug text-soft">{m.caption}</p>
           </div>
         ))}
       </div>

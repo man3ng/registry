@@ -48,7 +48,6 @@ export default function RootLayout({
         <a href="#main" className="skip-link">
           Skip to content
         </a>
-        <div aria-hidden="true" className="marginalia-left" />
         <div aria-hidden="true" className="crop-mark crop-tl" />
         <div aria-hidden="true" className="crop-mark crop-tr" />
         <div aria-hidden="true" className="crop-mark crop-bl" />

@@ -6,6 +6,7 @@ import LedgerHeader from "@/components/hero/LedgerHeader";
 import ValidatedStamp from "@/components/hero/ValidatedStamp";
 import ProofStrip from "@/components/hero/ProofStrip";
 import { RowStamp } from "@/components/VisitStamp";
+import PasteEgg from "@/components/hero/PasteEgg";
 import buildStamp from "@/generated/buildStamp.json";
 
 const STATEMENT = "Bad data doesn’t get past me.";
@@ -35,6 +36,7 @@ export default function Home() {
               </span>
             ))}
           </h1>
+          <PasteEgg />
           {/* the stamp lands ON the record — overlapping the hed's tail like a
               real rubber stamp; in flow on mobile */}
           <div className="-mt-7 flex justify-end pr-1 sm:absolute sm:right-[4%] sm:top-[88%] sm:mt-0 sm:block sm:pr-0">
@@ -42,13 +44,12 @@ export default function Home() {
           </div>
         </div>
         <p className="mt-7 font-display text-[16px] italic text-ink">
-          By Tri Nguyen
+          By Tri Nguyen — San Diego
         </p>
-        <p className="meta mt-3">San Diego</p>
         <p className="mt-5 max-w-[60ch] text-[15.5px] leading-[1.6] text-ink/85 [text-wrap:balance] sm:text-[17px]">
-          ServiceNow developer at UCSD ITS ·{" "}
+          ServiceNow developer at UCSD ITS{" "}
           <span className="sm:whitespace-nowrap">
-            before that, DevOps on the DataHub ML cluster
+            — before that, DevOps on the DataHub ML cluster
           </span>
         </p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
@@ -75,14 +76,14 @@ export default function Home() {
       {/* SERVICE RECORDS — the workbooks */}
       <section id="records" className="scroll-mt-6 reveal">
         <div className="mx-auto w-full max-w-[900px] px-6 pt-6 pb-16">
-          <p className="meta mt-6">Service records — selected work</p>
+          <p className="meta mt-6">Service records</p>
           <ul className="mt-6">
             {workbooks.map((w) => (
               <li key={w.id} className="rule-dashed">
                 <Link href={w.href} className="ledger-row group relative block py-6">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
                     <span className="meta">
-                      {w.id} · {w.kind}
+                      {w.id}
                       <RowStamp slug={w.href.replace("/work/", "")} />
                     </span>
                     <span className="relative">
@@ -97,10 +98,7 @@ export default function Home() {
                   <h2 className="mt-2.5 font-display text-[clamp(22px,3.4vw,28px)] font-medium">
                     {w.title}
                   </h2>
-                  <p className="meta mt-2.5 text-stamp">{w.dek}</p>
-                  <p className="mt-3 max-w-[75ch] text-[14.5px] leading-[1.62] text-ink/80">
-                    {w.summary}
-                  </p>
+                  <p className="mt-2.5 text-[12.5px] tracking-[0.02em] text-stamp">{w.dek}</p>
                 </Link>
               </li>
             ))}

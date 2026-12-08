@@ -13,13 +13,12 @@ export default function ArchivePage() {
       id="main"
       className="mx-auto w-full max-w-[900px] px-6 pb-[calc(env(safe-area-inset-bottom)+110px)] pt-16"
     >
-      <p className="meta">The archive — full registry</p>
+      <p className="meta">The archive</p>
       <h1 className="mt-4 font-display text-[clamp(30px,5vw,44px)] font-medium leading-tight">
         Everything else on file.
       </h1>
       <p className="mt-4 max-w-[62ch] text-[15px] leading-[1.65] text-ink/80">
-        Closed cases, term work, and live tools — kept on the record, indexed
-        like the rest.
+        Closed cases, term work, and live tools.
       </p>
 
       <div className="mt-10 overflow-x-auto">
@@ -53,7 +52,7 @@ export default function ArchivePage() {
                   </a>
                 </td>
                 <td className="py-4 pr-4">
-                  <span className="meta">{a.dek}</span>
+                  <span className="text-[12.5px] text-ink/60">{a.dek}</span>
                 </td>
                 <td className="py-4">
                   <span className={'inline-block whitespace-nowrap rounded-[2px] border px-1.5 py-0.5 font-meta text-[10.5px] font-medium uppercase tracking-[0.12em] ' + (a.status === 'LIVE' ? 'border-validate/40 text-validate' : 'border-line text-soft')}>

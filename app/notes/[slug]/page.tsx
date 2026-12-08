@@ -39,9 +39,9 @@ export default async function NotePage({ params }: NotePageProps) {
         ← All field notes
       </Link>
       <p className="meta mt-8">
-        {note.kind} · {note.words} words · {note.minutes} min read
+        {note.kind} · {note.minutes} min read
       </p>
-      <h1 className="display-wonk mt-4 font-display text-[clamp(30px,5vw,48px)] font-medium leading-tight">
+      <h1 className="display-wonk mt-4 max-w-[16ch] font-display text-[clamp(30px,5vw,48px)] font-medium leading-tight">
         {note.title}
       </h1>
       <article
